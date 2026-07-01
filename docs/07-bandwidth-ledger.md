@@ -1,0 +1,60 @@
+# Lab 07 — The Bandwidth Ledger
+
+## Objective
+
+Do the ops:byte arithmetic yourself and use it to *predict* your Lab 04 measurements before explaining them. When your back-of-envelope predicts your benchmark, the mental model is real.
+
+## Reading
+
+* [IE] §2.4.1 Ops:Byte Ratio and Arithmetic Intensity, §2.4.2 LLM Inference Bottlenecks
+* [IE] §3.1.2 Memory and Caches
+* [WP] §2 "Memory Bandwidth Is the Real Bottleneck", Table 3, Table 4
+
+## Steps
+
+### 1. The decode ceiling
+
+Decode speed at batch 1 is bounded by how fast weights stream:
+
+```
+max tok/s ≈ memory_bandwidth / bytes_per_forward_pass
+```
+
+Visualize what that division means on an M4 Pro (273 GB/s):
+
+```
+FP16  16.38 GB/token  ████████████████████████████████████████  ceiling ≈ 17 tok/s
+Q1_0   1.15 GB/token  ███                                       ceiling ≈ 237 tok/s
+                      └── bytes that must cross the bus per generated token ──┘
+```
+
+Compute both rows for your machine (bandwidth from Lab 00):
+
+```
+FP16:   16.38 GB / pass  →  BW / 16.38e9  = ____ tok/s
+Q1_0:    1.15 GB / pass  →  BW / 1.15e9   = ____ tok/s
+```
+
+### 2. Compare to Lab 04
+
+Put predicted next to measured. Measured will land below predicted (KV cache reads, activations, kernel overhead, imperfect bandwidth utilization) — compute the utilization percentage for each model. The FP16 baseline typically sits closer to its ceiling than the 1-bit model does. Why? The 1-bit kernel does more arithmetic per byte (inline unpack), pushing it toward the compute side. The whitepaper says exactly this about power in §4.4 — higher instantaneous draw, lower energy per token.
+
+### 3. Explain prefill with the same ledger
+
+At pp512, each byte of weights read is shared across 512 tokens of work — arithmetic intensity is ~512× higher, so the workload leaves the bandwidth-bound regime and the 14× byte saving stops mattering. Predict, therefore, near-parity prefill (WP Table 10 measured 1.0–1.13×). Check against your Lab 04 numbers.
+
+### 4. The energy corollary
+
+From [WP] Table 4: Bonsai draws *more* watts on MLX (31.9 vs 23.3) yet uses 5.6× less energy per token, because tokens finish faster than power rises. Recompute the mWh/token from watts and your tok/s using [WP] D.3's formula. Energy per token = power / (3.6 × rate).
+
+### 5. Write the ledger
+
+One page in `measurements.md`: bandwidth, both ceilings, both measured, utilizations, prefill parity, energy math. This page is the quantitative spine of the capstone write-up.
+
+## Verify
+
+Your predicted FP16 decode ceiling is within ~2× of measured, and the Bonsai:baseline ratio you predicted from pure byte-counting matches your measured speedup to first order.
+
+## Say it out loud
+
+"Batch-1 decode is a bandwidth problem: divide memory bandwidth by model bytes and you have a speed-of-light number. On my machine that predicts X tok/s for FP16 and Y for 1-bit, and I measured Z — the model streams the file every token. Prefill shares each byte across 512 tokens, so it is compute-bound and 1-bit barely helps, which both my numbers and Table 10 show. That asymmetry, one division, explains the whole whitepaper."

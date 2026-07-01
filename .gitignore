@@ -1,0 +1,7 @@
+.DS_Store
+measurements.md
+*.gguf
+*.safetensors
+__pycache__/
+.venv/
+node_modules/

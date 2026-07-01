@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference The Hard Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+:root{
+  --paper:#E9E5DD; --paper2:#E1DCD0; --card:#EFEBE3;
+  --ink:#1A1815; --ink2:#2A2621;
+  --oxblood:#6B2A24; --oxblood-br:#8B3A2E;
+  --ochre:#A8792F; --olive:#556A43;
+  --hair:#CBC4B5; --hair2:#D8D2C5;
+  --muted:#6E685C; --muted2:#8A8375;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --disp:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); font-size:15.5px; line-height:1.6; -webkit-font-smoothing:antialiased}
+
+/* ============ layout ============ */
+.app{display:grid; grid-template-columns:298px 1fr; height:100vh}
+
+/* ---- sidebar ---- */
+.side{background:var(--ink); color:var(--paper); display:flex; flex-direction:column; overflow:hidden; border-right:1px solid #000}
+.side-head{padding:22px 20px 16px; border-bottom:1px solid #38332e; flex:none}
+.side-head .brand{display:flex; align-items:center; gap:10px}
+.side-head .mark{width:22px; height:22px; flex:none}
+.side-head .name{font-family:var(--disp); font-weight:700; font-size:15.5px; letter-spacing:-0.01em; line-height:1.15}
+.side-head .sub{font-family:var(--mono); font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#a89c8a; margin-top:6px}
+
+.progress-wrap{padding:14px 20px 16px; border-bottom:1px solid #38332e; flex:none}
+.progress-label{display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; color:#a89c8a; margin-bottom:7px; letter-spacing:0.04em}
+.progress-label b{color:#e8e0d3; font-weight:600}
+.progress-track{height:5px; background:#3a352f; border-radius:3px; overflow:hidden}
+.progress-fill{height:100%; background:linear-gradient(90deg,#8B3A2E,#B0553F); width:0%; transition:width .4s ease}
+
+.nav{flex:1; overflow-y:auto; padding:8px 0 20px}
+.nav-group{margin-top:14px}
+.nav-group:first-child{margin-top:6px}
+.nav-group-label{font-family:var(--mono); font-size:9.5px; letter-spacing:0.16em; text-transform:uppercase; color:#7d7364; padding:6px 20px}
+.nav-item{display:flex; align-items:center; gap:11px; padding:8px 20px; cursor:pointer; border-left:2px solid transparent; position:relative}
+.nav-item:hover{background:#242019}
+.nav-item.active{background:#242019; border-left-color:var(--oxblood-br)}
+.nav-item .ni-num{font-family:var(--mono); font-size:10.5px; color:#6e6456; width:20px; flex:none}
+.nav-item.active .ni-num{color:#d68a70}
+.nav-item .ni-title{font-size:13px; color:#cbc1b0; flex:1; line-height:1.35}
+.nav-item.active .ni-title{color:#fff; font-weight:500}
+.nav-item .ni-check{width:15px; height:15px; border-radius:50%; border:1.5px solid #56503f; flex:none; display:flex; align-items:center; justify-content:center}
+.nav-item .ni-check.done{background:var(--olive); border-color:var(--olive)}
+.nav-item .ni-check.done::after{content:"✓"; font-size:9px; color:#eef0e8; font-weight:700}
+.nav-item .ni-check:hover{border-color:#8a8069}
+
+.side-foot{padding:14px 20px; border-top:1px solid #38332e; flex:none}
+.side-foot p{font-family:var(--mono); font-size:10px; color:#7d7364; line-height:1.6; margin:0}
+.side-foot a{color:#c9a691}
+
+/* ---- main ---- */
+.main{overflow-y:auto; position:relative}
+.main-inner{max-width:760px; margin:0 auto; padding:52px 48px 100px}
+
+.crumb{font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--oxblood); margin:0 0 14px; display:flex; align-items:center; gap:8px}
+.crumb .sep{color:var(--muted2)}
+
+.lab-header{display:flex; align-items:flex-start; gap:18px; margin-bottom:8px}
+.lab-badge{font-family:var(--mono); font-size:13px; font-weight:600; color:var(--paper); background:var(--oxblood); padding:6px 10px; border-radius:3px; flex:none; letter-spacing:0.03em; margin-top:4px}
+.md h1{font-family:var(--disp); font-weight:700; font-size:32px; letter-spacing:-0.02em; line-height:1.12; margin:0 0 26px}
+
+.md h2{font-family:var(--disp); font-weight:600; font-size:19px; letter-spacing:-0.01em; margin:38px 0 14px; padding-bottom:9px; border-bottom:1px solid var(--hair); display:flex; align-items:center; gap:10px}
+.md h2:first-of-type{margin-top:6px}
+.md h3{font-family:var(--disp); font-weight:600; font-size:15.5px; margin:24px 0 10px; color:var(--ink2)}
+.md p{margin:0 0 15px; color:var(--ink2)}
+.md ul, .md ol{margin:0 0 15px; padding-left:22px; color:var(--ink2)}
+.md li{margin-bottom:6px}
+.md li > p{margin-bottom:6px}
+.md strong{color:var(--ink); font-weight:600}
+.md code{font-family:var(--mono); font-size:0.86em; background:var(--card); border:1px solid var(--hair); padding:1.5px 6px; border-radius:3px; color:var(--oxblood-br)}
+.md pre{background:var(--ink); border-radius:4px; padding:16px 18px; overflow-x:auto; margin:0 0 18px; border:1px solid #000}
+.md pre code{background:none; border:0; padding:0; color:#e8e0d3; font-size:13px; line-height:1.55}
+.md blockquote{margin:0 0 18px; padding:12px 16px; border-left:3px solid var(--ochre); background:rgba(168,121,47,.08); color:var(--ink2); font-size:14.5px}
+.md blockquote p:last-child{margin-bottom:0}
+.md a{color:var(--oxblood); text-decoration:none; border-bottom:1px solid rgba(107,42,36,.32)}
+.md a:hover{border-bottom-color:var(--oxblood)}
+.md table{width:100%; border-collapse:collapse; margin:0 0 20px; font-size:13.5px}
+.md th{font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; text-align:left; background:var(--ink); color:var(--paper); padding:9px 12px}
+.md td{padding:9px 12px; border-bottom:1px solid var(--hair2); color:var(--ink2); vertical-align:top}
+.md tr:nth-child(even) td{background:var(--card)}
+.md hr{border:0; border-top:1px solid var(--hair); margin:28px 0}
+.md .mermaid{background:var(--card); border:1px solid var(--hair); border-radius:4px; padding:18px; margin:0 0 20px; display:flex; justify-content:center}
+
+/* callout variants */
+.callout{border-radius:4px; padding:16px 18px; margin:22px 0 22px; border:1px solid var(--hair)}
+.callout-objective{background:var(--card); border-left:3px solid var(--ink)}
+.callout-verify{background:rgba(85,106,67,.08); border:1px solid rgba(85,106,67,.3); border-left:3px solid var(--olive)}
+.callout-verify .co-tag{color:var(--olive)}
+.callout-say{background:var(--ink); border-color:#000; color:#eee7dc}
+.callout-say .co-tag{color:#c9a691}
+.callout-say .md-inline p{color:#eee7dc; margin:0}
+.callout-say .md-inline strong{color:#fff}
+.co-tag{font-family:var(--mono); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:9px; display:flex; align-items:center; gap:8px}
+.co-tag::before{content:"—"}
+
+.mark-row{display:flex; align-items:center; justify-content:space-between; margin:44px 0 0; padding-top:20px; border-top:1px solid var(--hair)}
+.mark-btn{appearance:none; border:1px solid var(--ink); background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:12px; letter-spacing:0.06em; padding:10px 18px; border-radius:3px; cursor:pointer; display:flex; align-items:center; gap:8px}
+.mark-btn.done{background:var(--olive); border-color:var(--olive); color:#fff}
+.mark-btn:hover{opacity:.9}
+.nav-btns{display:flex; gap:10px}
+.nav-btn{appearance:none; border:1px solid var(--hair); background:var(--card); color:var(--ink2); font-family:var(--mono); font-size:12px; padding:10px 16px; border-radius:3px; cursor:pointer}
+.nav-btn:hover{border-color:var(--ink)}
+.nav-btn:disabled{opacity:.3; cursor:default}
+
+/* ============ figures (animated illustrations) ============ */
+.fig{background:var(--card); border:1px solid var(--hair); border-radius:5px; padding:22px 22px 16px; margin:6px 0 30px; overflow:hidden}
+.fig-cap{font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-top:14px; padding-top:10px; border-top:1px dashed var(--hair)}
+.fig svg{display:block; width:100%; height:auto}
+.fig text{font-family:var(--mono)}
+
+/* the pipe: weight bytes streaming through the bus */
+@keyframes stream{ 0%{transform:translateX(0); opacity:0} 8%{opacity:1} 88%{opacity:1} 100%{transform:translateX(330px); opacity:0} }
+.pipe-byte{animation:stream 2.8s linear infinite}
+@keyframes tokpop{ 0%,72%{opacity:0; transform:scale(.6)} 80%{opacity:1; transform:scale(1.08)} 86%,100%{opacity:1; transform:scale(1)} }
+.pipe-tok{opacity:0; transform-origin:center; animation:tokpop 2.8s ease infinite}
+
+/* tokenizer: chips popping in */
+@keyframes chipin{ from{opacity:0; transform:translateY(7px)} to{opacity:1; transform:none} }
+.tok-chip{opacity:0; animation:chipin .5s ease forwards}
+
+/* forward pass: pulse descending through blocks */
+@keyframes blockpulse{ 0%,100%{opacity:.25} 12%{opacity:1} 30%{opacity:.25} }
+.fp-block{opacity:.25; animation:blockpulse 3.6s ease infinite}
+
+/* kv cache: growing bar */
+@keyframes kvgrow{ 0%{width:2%} 82%{width:88%} 100%{width:88%} }
+.kv-fill{animation:kvgrow 6s cubic-bezier(.3,.6,.4,1) infinite; height:100%; background:linear-gradient(90deg,var(--oxblood),var(--oxblood-br)); border-radius:2px}
+.kv-track{height:22px; background:var(--paper2); border:1px solid var(--hair); border-radius:3px; position:relative; overflow:hidden}
+.kv-ceiling{position:absolute; right:6%; top:-4px; bottom:-4px; width:2px; background:var(--ink)}
+
+/* phase timeline */
+@keyframes playhead{ 0%{left:0} 24%{left:23%} 100%{left:98%} }
+.ph-head{position:absolute; top:-5px; bottom:-5px; width:2px; background:var(--ink); animation:playhead 5s linear infinite}
+.ph-track{display:flex; height:30px; border-radius:3px; overflow:hidden; position:relative; border:1px solid var(--hair)}
+.ph-prefill{width:23%; background:var(--ochre); opacity:.85}
+.ph-decode{flex:1; background:repeating-linear-gradient(90deg, var(--oxblood) 0 7px, var(--oxblood-br) 7px 8px)}
+.ph-labels{display:flex; font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-top:6px}
+.ph-labels .l1{width:23%} .ph-labels .l2{flex:1}
+
+/* bandwidth race */
+@keyframes racefast{ 0%{left:0} 12%{left:calc(100% - 10px)} 12.01%{left:0} 24%{left:calc(100% - 10px)} 24.01%{left:0} 36%{left:calc(100% - 10px)} 36.01%{left:0} 48%{left:calc(100% - 10px)} 48.01%{left:0} 60%{left:calc(100% - 10px)} 60.01%{left:0} 72%{left:calc(100% - 10px)} 72.01%{left:0} 84%{left:calc(100% - 10px)} 84.01%{left:0} 96%{left:calc(100% - 10px)} 100%{left:calc(100% - 10px)} }
+@keyframes raceslow{ 0%{left:0} 96%{left:calc(100% - 10px)} 100%{left:calc(100% - 10px)} }
+.race-lane{position:relative; height:26px; border:1px solid var(--hair); border-radius:3px; background:var(--paper2); margin-bottom:8px}
+.race-dot{position:absolute; top:7px; width:10px; height:10px; border-radius:50%; background:var(--oxblood)}
+.race-dot.fast{animation:racefast 8s linear infinite}
+.race-dot.slow{animation:raceslow 8s linear infinite; background:var(--muted)}
+.race-lab{font-family:var(--mono); font-size:10.5px; color:var(--muted); display:flex; justify-content:space-between; margin-bottom:3px}
+
+/* quantize: dots collapsing to ±s */
+@keyframes collapse{ 0%,20%{transform:translateY(0)} 55%,100%{transform:translateY(var(--dy))} }
+.q-dot{animation:collapse 4.5s ease-in-out infinite alternate}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+  .tok-chip,.pipe-tok{opacity:1}
+  .fp-block{opacity:.8}
+  .kv-fill{width:88%}
+}
+
+::-webkit-scrollbar{width:10px; height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#4a4438; border-radius:6px}
+.main::-webkit-scrollbar-thumb{background:var(--hair)}
+
+@media (max-width:880px){
+  .app{grid-template-columns:1fr; grid-template-rows:auto 1fr}
+  .side{max-height:44vh}
+  .main-inner{padding:32px 22px 80px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="side">
+    <div class="side-head">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 4 L36 34 L24 34 Z" fill="#E9E5DD"/>
+          <path d="M14 16 L28 34 L4 34 Z" fill="#8B3A2E"/>
+        </svg>
+        <div>
+          <div class="name">Inference<br>The Hard Way</div>
+        </div>
+      </div>
+      <div class="sub">1-bit Bonsai · lab by lab</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Labs complete</span><b id="progress-count">0 / 13</b></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <nav class="nav" id="nav"></nav>
+
+    <div class="side-foot">
+      <p>Homage to <a href="https://github.com/kelseyhightower/kubernetes-the-hard-way" target="_blank" rel="noopener">kubernetes-the-hard-way</a>. Progress is saved in this browser.</p>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="main-inner" id="content"></div>
+  </main>
+</div>
+
+<script>
+const ORDER = [
+  {key:"README", path:"README.md", num:"—", title:"Overview & Canon", group:"Start Here"},
+  {key:"orientation", path:"docs/orientation.md", num:"◦", title:"Orientation: The One Idea", group:"Start Here"},
+  {key:"00-prerequisites", path:"docs/00-prerequisites.md", num:"00", title:"Prerequisites", group:"Setup"},
+  {key:"01-tokenizer", path:"docs/01-tokenizer.md", num:"01", title:"The Tokenizer", group:"The Moving Parts"},
+  {key:"02-forward-pass", path:"docs/02-forward-pass.md", num:"02", title:"The Forward Pass", group:"The Moving Parts"},
+  {key:"03-kv-cache", path:"docs/03-kv-cache.md", num:"03", title:"The KV Cache", group:"The Moving Parts"},
+  {key:"04-prefill-vs-decode", path:"docs/04-prefill-vs-decode.md", num:"04", title:"Prefill vs. Decode", group:"The Moving Parts"},
+  {key:"05-weights-on-disk", path:"docs/05-weights-on-disk.md", num:"05", title:"Weights on Disk", group:"The Bytes"},
+  {key:"06-reading-the-kernel", path:"docs/06-reading-the-kernel.md", num:"06", title:"Reading the Kernel", group:"The Bytes"},
+  {key:"07-bandwidth-ledger", path:"docs/07-bandwidth-ledger.md", num:"07", title:"The Bandwidth Ledger", group:"The Bytes"},
+  {key:"08-quantize-a-layer", path:"docs/08-quantize-a-layer.md", num:"08", title:"Quantize a Layer Yourself", group:"The Bytes"},
+  {key:"09-cross-device", path:"docs/09-cross-device.md", num:"09", title:"Cross-Device: Phone-Class", group:"Prove It"},
+  {key:"10-smoke-test", path:"docs/10-smoke-test.md", num:"10", title:"Smoke Test", group:"Prove It"},
+  {key:"11-capstone-glass-box", path:"docs/11-capstone-glass-box.md", num:"11", title:"Capstone: Glass-Box Inference", group:"Prove It"},
+  {key:"12-cleanup-teach-back", path:"docs/12-cleanup-teach-back.md", num:"12", title:"Cleanup: Teach It Back", group:"Prove It"},
+];
+
+/* ---------- animated illustrations, one per lab where it earns its place ---------- */
+const FIGURES = {
+  "orientation": {
+    cap: "The one idea: every generated token streams the entire weight file through the memory bus.",
+    html: `
+    <svg viewBox="0 0 640 150" role="img" aria-label="Weight file bytes streaming through the memory bus to the chip, emitting tokens">
+      <rect x="18" y="30" width="92" height="90" rx="4" fill="none" stroke="#6E685C"/>
+      <text x="64" y="20" font-size="10" fill="#6E685C" text-anchor="middle">WEIGHTS ON DISK</text>
+      ${Array.from({length:5},(_,r)=>Array.from({length:4},(_,c)=>`<rect x="${26+c*20}" y="${38+r*16}" width="14" height="10" fill="#8B3A2E" opacity="${0.35+((r*4+c)%5)*0.13}"/>`).join("")).join("")}
+      <rect x="130" y="62" width="330" height="26" rx="3" fill="#E1DCD0" stroke="#CBC4B5"/>
+      <text x="295" y="105" font-size="10" fill="#6E685C" text-anchor="middle">MEMORY BUS — the speed limit</text>
+      <g>
+        ${Array.from({length:6},(_,i)=>`<rect class="pipe-byte" x="136" y="69" width="13" height="12" rx="2" fill="#6B2A24" style="animation-delay:${(i*0.45).toFixed(2)}s"/>`).join("")}
+      </g>
+      <rect x="478" y="47" width="58" height="56" rx="5" fill="#1A1815"/>
+      <text x="507" y="79" font-size="11" fill="#E9E5DD" text-anchor="middle">GPU</text>
+      <text x="507" y="40" font-size="10" fill="#6E685C" text-anchor="middle">COMPUTE</text>
+      <g class="pipe-tok"><rect x="556" y="60" width="66" height="30" rx="15" fill="#556A43"/><text x="589" y="79" font-size="11" fill="#EEF0E8" text-anchor="middle">token</text></g>
+    </svg>`
+  },
+  "01-tokenizer": {
+    cap: "The model never sees text. It sees integer IDs — and rare strings shatter into many of them.",
+    html: `
+    <svg viewBox="0 0 640 120" role="img" aria-label="A sentence splitting into token chips with integer IDs">
+      <text x="20" y="28" font-size="14" fill="#2A2621" font-family="Inter">"The eye that saw it coming"</text>
+      <path d="M120 38 L120 54" stroke="#6E685C" stroke-dasharray="3 3"/>
+      ${[["The",791],["Ġeye",8071],["Ġthat",429],["Ġsaw",5485],["Ġit",432],["Ġcoming",5001]].map((t,i)=>`
+        <g class="tok-chip" style="animation-delay:${0.25+i*0.22}s">
+          <rect x="${20+i*102}" y="60" width="94" height="26" rx="13" fill="${i%2?'#EFEBE3':'#E1DCD0'}" stroke="#CBC4B5"/>
+          <text x="${67+i*102}" y="77" font-size="11" fill="#6B2A24" text-anchor="middle">${t[0]}</text>
+          <text x="${67+i*102}" y="104" font-size="10" fill="#8A8375" text-anchor="middle">${t[1]}</text>
+        </g>`).join("")}
+    </svg>`
+  },
+  "02-forward-pass": {
+    cap: "One forward pass: 36 identical blocks, then one probability distribution. Watch the signal descend.",
+    html: `
+    <svg viewBox="0 0 640 170" role="img" aria-label="Signal pulsing down through embedding, transformer blocks, LM head, to a distribution">
+      <g font-size="10.5" fill="#E9E5DD" text-anchor="middle">
+        <rect x="60" y="20" width="150" height="24" rx="3" fill="#6E685C"/><text x="135" y="36">embedding</text>
+        ${[0,1,2].map(i=>`<g class="fp-block" style="animation-delay:${0.4+i*0.4}s"><rect x="60" y="${54+i*30}" width="150" height="24" rx="3" fill="#6B2A24"/><text x="135" y="${70+i*30}">block ${i+1} — attn + MLP</text></g>`).join("")}
+        <text x="230" y="105" font-size="12" fill="#6E685C">× 36</text>
+        <g class="fp-block" style="animation-delay:1.7s"><rect x="60" y="144" width="150" height="24" rx="3" fill="#1A1815"/><text x="135" y="160">LM head</text></g>
+      </g>
+      <g class="fp-block" style="animation-delay:2.1s">
+        <text x="330" y="30" font-size="10" fill="#6E685C">P(next token) — the model's entire output</text>
+        ${[["Ġbandwidth",120],["Ġspeed",64],["Ġmemory",42],["Ġthe",25],["Ġfast",14]].map((b,i)=>`
+          <rect x="330" y="${42+i*24}" width="${b[1]}" height="15" fill="#8B3A2E" opacity="${1-i*0.16}"/>
+          <text x="${456}" y="${54+i*24}" font-size="10.5" fill="#2A2621" text-anchor="start">${b[0]}</text>`).join("")}
+      </g>
+    </svg>`
+  },
+  "03-kv-cache": {
+    cap: "144 KB per token, every step, every layer. At 65K context the cache is 8× larger than the weights.",
+    html: `
+    <div>
+      <div style="font-family:var(--mono); font-size:10.5px; color:var(--muted); display:flex; justify-content:space-between; margin-bottom:5px">
+        <span>KV cache — grows +144 KB per generated token</span><span>ceiling: 65,536 tok ≈ 9.2 GB</span>
+      </div>
+      <div class="kv-track"><div class="kv-fill"></div><div class="kv-ceiling"></div></div>
+      <div style="font-family:var(--mono); font-size:10.5px; color:var(--muted); display:flex; justify-content:space-between; margin-top:8px">
+        <span>weights (compressed): 1.15 GB</span><span>cache at max context: <b style="color:var(--oxblood)">9.2 GB — 8× the weights</b></span>
+      </div>
+    </div>`
+  },
+  "04-prefill-vs-decode": {
+    cap: "Two phases, two physical regimes: a short compute-bound prefill, then a long bandwidth-bound decode.",
+    html: `
+    <div>
+      <div class="ph-track"><div class="ph-prefill"></div><div class="ph-decode"></div><div class="ph-head"></div></div>
+      <div class="ph-labels">
+        <span class="l1">PREFILL — all prompt tokens at once<br>compute-bound · 1-bit ≈ 1.0×</span>
+        <span class="l2" style="text-align:right">DECODE — one token per full weight read<br>bandwidth-bound · 1-bit ≈ 5–8×</span>
+      </div>
+    </div>`
+  },
+  "05-weights-on-disk": {
+    cap: "One group = 128 weights = 18 bytes: a 2-byte FP16 scale plus 128 sign bits. w = s·(2b−1).",
+    html: `
+    <svg viewBox="0 0 640 120" role="img" aria-label="Byte layout of one Q1_0_g128 group: scale then packed sign bits">
+      <rect x="20" y="30" width="66" height="34" fill="#A8792F" rx="3"/>
+      <text x="53" y="51" font-size="10.5" fill="#fff" text-anchor="middle">s (FP16)</text>
+      <text x="53" y="80" font-size="10" fill="#6E685C" text-anchor="middle">2 bytes</text>
+      ${Array.from({length:16},(_,i)=>`<rect x="${94+i*32}" y="30" width="28" height="34" fill="#6B2A24" opacity="${0.55+(i%3)*0.15}" rx="3"/><text x="${108+i*32}" y="51" font-size="9" fill="#E9E5DD" text-anchor="middle">${((i*37)%256).toString(2).padStart(8,"0").slice(0,4)}…</text>`).join("")}
+      <text x="350" y="80" font-size="10" fill="#6E685C" text-anchor="middle">128 packed sign bits — 16 bytes</text>
+      <text x="320" y="106" font-size="11" fill="#2A2621" text-anchor="middle">(2×8 + 128) / 128 = 1.125 bits per weight → 8.19B params ≈ 1.15 GB on disk</text>
+    </svg>`
+  },
+  "07-bandwidth-ledger": {
+    cap: "Same bus, different byte counts. Each dot crossing a lane is one token; FP16 finishes once while 1-bit finishes eight times.",
+    html: `
+    <div>
+      <div class="race-lab"><span>Bonsai 8B Q1_0 — 1.15 GB per token</span><span>ceiling ≈ BW ÷ 1.15 GB</span></div>
+      <div class="race-lane"><div class="race-dot fast"></div></div>
+      <div class="race-lab"><span>Qwen3-8B FP16 — 16.38 GB per token</span><span>ceiling ≈ BW ÷ 16.38 GB</span></div>
+      <div class="race-lane"><div class="race-dot slow"></div></div>
+    </div>`
+  },
+  "08-quantize-a-layer": {
+    cap: "Quantization is violence: every weight in a group collapses onto exactly two values, +s or −s.",
+    html: `
+    <svg viewBox="0 0 640 150" role="img" aria-label="Continuous weights collapsing onto two horizontal lines at plus s and minus s">
+      <line x1="30" y1="45" x2="610" y2="45" stroke="#556A43" stroke-dasharray="4 4"/>
+      <line x1="30" y1="105" x2="610" y2="105" stroke="#8B3A2E" stroke-dasharray="4 4"/>
+      <text x="616" y="49" font-size="11" fill="#556A43">+s</text>
+      <text x="616" y="109" font-size="11" fill="#8B3A2E">−s</text>
+      ${Array.from({length:26},(_,i)=>{
+        const x=40+i*22, v=Math.sin(i*2.7)*38, y=75+v, target=v<0?45:105, dy=target-y;
+        return `<circle class="q-dot" cx="${x}" cy="${y}" r="4.5" fill="${v<0?'#556A43':'#6B2A24'}" opacity=".8" style="--dy:${dy.toFixed(0)}px; animation-delay:${(i*0.07).toFixed(2)}s"/>`;
+      }).join("")}
+      <text x="320" y="140" font-size="10.5" fill="#6E685C" text-anchor="middle">what survives is only the sign — and one shared scale per 128 weights</text>
+    </svg>`
+  },
+  "09-cross-device": {
+    cap: "Same physics, smaller pipe: on a phone, FP16 8B does not fit at all. 1-bit is admission, not optimization.",
+    html: `
+    <svg viewBox="0 0 640 140" role="img" aria-label="Memory bandwidth and fit comparison between Mac and iPhone">
+      <g font-size="10.5">
+        <text x="20" y="24" fill="#2A2621">M4 Pro — 273 GB/s</text>
+        <rect x="150" y="14" width="410" height="14" fill="#6B2A24" rx="2"/>
+        <text x="20" y="54" fill="#2A2621">iPhone 17 Pro — ~77 GB/s</text>
+        <rect x="150" y="44" width="116" height="14" fill="#A8792F" rx="2"/>
+        <text x="20" y="96" fill="#6E685C">fits in 12 GB phone RAM?</text>
+        <text x="150" y="96" fill="#8B3A2E">FP16 8B (16.4 GB) — ✗ does not fit</text>
+        <text x="150" y="118" fill="#556A43">Bonsai 8B (1.15 GB) — ✓ fits with room for the cache</text>
+      </g>
+    </svg>`
+  }
+};
+
+/* ---------- state ---------- */
+const STORE_KEY = "ithw-progress-v1";
+const done = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]"));
+let current = location.hash ? location.hash.slice(1) : ORDER[0].key;
+if(!ORDER.some(i=>i.key===current)) current = ORDER[0].key;
+const cache = {};
+
+function saveDone(){ localStorage.setItem(STORE_KEY, JSON.stringify([...done])); }
+
+async function fetchLab(item){
+  if(cache[item.key]) return cache[item.key];
+  const res = await fetch(item.path);
+  if(!res.ok) throw new Error(res.status);
+  const md = await res.text();
+  cache[item.key] = md;
+  return md;
+}
+
+function renderNav(){
+  const nav = document.getElementById('nav');
+  nav.innerHTML = '';
+  let lastGroup = null;
+  ORDER.forEach(item=>{
+    if(item.group !== lastGroup){
+      const gl = document.createElement('div');
+      gl.className = 'nav-group-label';
+      gl.textContent = item.group;
+      const wrap = document.createElement('div');
+      wrap.className = 'nav-group';
+      wrap.appendChild(gl);
+      nav.appendChild(wrap);
+      lastGroup = item.group;
+    }
+    const el = document.createElement('div');
+    el.className = 'nav-item' + (item.key===current ? ' active':'');
+    el.setAttribute('role','button');
+    el.setAttribute('tabindex','0');
+    el.innerHTML = `
+      <span class="ni-num">${item.num}</span>
+      <span class="ni-title">${item.title}</span>
+      <span class="ni-check ${done.has(item.key)?'done':''}" data-key="${item.key}" title="toggle complete"></span>
+    `;
+    el.addEventListener('click', (e)=>{
+      if(e.target.classList.contains('ni-check')){
+        toggleDone(item.key);
+        e.stopPropagation();
+        return;
+      }
+      selectLab(item.key);
+    });
+    el.addEventListener('keydown', (e)=>{ if(e.key==='Enter') selectLab(item.key); });
+    nav.appendChild(el);
+  });
+  updateProgress();
+}
+
+function toggleDone(key){
+  if(done.has(key)) done.delete(key); else done.add(key);
+  saveDone();
+  renderNav();
+  renderContent();
+}
+
+function updateProgress(){
+  const countable = ORDER.filter(i=>i.num.match(/^\d/));
+  const completedCount = countable.filter(i=>done.has(i.key)).length;
+  document.getElementById('progress-count').textContent = `${completedCount} / ${countable.length}`;
+  document.getElementById('progress-fill').style.width = (completedCount/countable.length*100) + '%';
+}
+
+function renderMarkdown(md, itemKey){
+  const h1Match = md.match(/^# (.+)$/m);
+  const title = h1Match ? h1Match[1] : itemKey;
+  const body = md.replace(/^# .+$/m, '').trim();
+  const parts = body.split(/^## /m).filter(Boolean);
+  let html = '';
+  parts.forEach(part=>{
+    const firstNL = part.indexOf('\n');
+    const headingText = (firstNL === -1 ? part : part.slice(0, firstNL)).trim();
+    const rest = firstNL === -1 ? '' : part.slice(firstNL+1);
+    const restHtml = marked.parse(rest);
+    const key = headingText.toLowerCase();
+    if(key === 'objective'){
+      html += `<div class="callout callout-objective"><div class="co-tag">Objective</div><div class="md-inline">${restHtml}</div></div>`;
+    } else if(key === 'verify'){
+      html += `<div class="callout callout-verify"><div class="co-tag">Verify</div><div class="md-inline">${restHtml}</div></div>`;
+    } else if(key === 'say it out loud'){
+      html += `<div class="callout callout-say"><div class="co-tag">Say it out loud</div><div class="md-inline">${restHtml}</div></div>`;
+    } else {
+      html += `<h2>${headingText}</h2>${restHtml}`;
+    }
+  });
+  // mermaid blocks: marked emits <pre><code class="language-mermaid">
+  html = html.replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g, (_, code)=>{
+    const decoded = code.replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+    return `<div class="mermaid">${decoded}</div>`;
+  });
+  return {title, html};
+}
+
+function selectLab(key){
+  current = key;
+  history.replaceState(null, '', '#'+key);
+  renderNav();
+  renderContent();
+  document.getElementById('main').scrollTo({top:0, behavior:'smooth'});
+}
+
+async function renderContent(){
+  const idx = ORDER.findIndex(i=>i.key===current);
+  const item = ORDER[idx];
+  const content = document.getElementById('content');
+  let md;
+  try{
+    md = await fetchLab(item);
+  }catch(err){
+    content.innerHTML = `<div class="md"><h1>Can't load the labs</h1>
+      <p>This reader fetches the markdown in <code>docs/</code>, so it needs to be served over HTTP.</p>
+      <pre><code>cd inference-the-hard-way
+python3 -m http.server 8000
+# then open http://localhost:8000</code></pre></div>`;
+    return;
+  }
+  const {title, html} = renderMarkdown(md, current);
+
+  const prev = ORDER[idx-1];
+  const next = ORDER[idx+1];
+  const isDone = done.has(current);
+  const fig = FIGURES[current];
+
+  const crumbHtml = item.key === 'README'
+    ? `<div class="crumb">Inference the Hard Way</div>`
+    : `<div class="crumb">Inference the Hard Way <span class="sep">/</span> ${item.group} <span class="sep">/</span> ${item.num.match(/^\d/) ? 'Lab '+item.num : item.title}</div>`;
+
+  content.innerHTML = `
+    ${crumbHtml}
+    <div class="lab-header">
+      ${item.num.match(/^\d/) ? `<span class="lab-badge">${item.num}</span>` : ''}
+      <div class="md" style="flex:1"><h1>${title}</h1></div>
+    </div>
+    ${fig ? `<div class="fig">${fig.html}<div class="fig-cap">${fig.cap}</div></div>` : ''}
+    <div class="md">${html}</div>
+    ${item.key !== 'README' ? `
+    <div class="mark-row">
+      <div class="nav-btns">
+        <button class="nav-btn" id="prev-btn" ${!prev?'disabled':''}>&larr; Previous</button>
+        <button class="nav-btn" id="next-btn" ${!next?'disabled':''}>Next &rarr;</button>
+      </div>
+      <button class="mark-btn ${isDone?'done':''}" id="mark-btn">${isDone? '✓ Lab complete' : 'Mark lab complete'}</button>
+    </div>` : ''}
+  `;
+
+  if(item.key !== 'README'){
+    document.getElementById('mark-btn').addEventListener('click', ()=>toggleDone(current));
+    if(prev) document.getElementById('prev-btn').addEventListener('click', ()=>selectLab(prev.key));
+    if(next) document.getElementById('next-btn').addEventListener('click', ()=>selectLab(next.key));
+  }
+
+  if(content.querySelector('.mermaid')){
+    try{ await mermaid.run({nodes: content.querySelectorAll('.mermaid')}); }catch(e){ /* leave source visible */ }
+  }
+}
+
+window.addEventListener('hashchange', ()=>{
+  const key = location.hash.slice(1);
+  if(ORDER.some(i=>i.key===key) && key !== current) selectLab(key);
+});
+
+marked.setOptions({breaks:false, gfm:true});
+mermaid.initialize({startOnLoad:false, theme:'neutral', themeVariables:{fontFamily:'IBM Plex Mono, monospace', primaryColor:'#EFEBE3', primaryBorderColor:'#CBC4B5', lineColor:'#6E685C'}});
+renderNav();
+renderContent();
+</script>
+</body>
+</html>
