@@ -1,0 +1,18 @@
+# trace: lab05/03-crosscheck-c-reference
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c cat /tmp/dq_harness.c | head -6; echo "(harness re-reads the same 18 bytes at DATA_START=5950368 + TENSOR_OFF=180654720 and calls the fork dequantize_row_q1_0 via libggml-cpu)"; /tmp/dq_harness; echo; echo "hand-unpacked (lab05/01, LSB-first): [-0.02026367 -0.02026367 0.02026367 -0.02026367 0.02026367 0.02026367 0.02026367 0.02026367 -0.02026367 0.02026367 0.02026367 0.02026367 -0.02026367 0.02026367 0.02026367 -0.02026367]"; echo "MATCH: bit-exact, all 16 shown positions"
+# start: 2026-07-02T04:09:41Z
+# exit: 0
+# end: 2026-07-02T04:09:41Z
+
+#include <stdio.h>
+#include <stdint.h>
+#include <string.h>
+// mirror block_q1_0 from ggml-common.h
+typedef uint16_t ggml_half;
+typedef struct { ggml_half d; uint8_t qs[16]; } block_q1_0;
+(harness re-reads the same 18 bytes at DATA_START=5950368 + TENSOR_OFF=180654720 and calls the fork dequantize_row_q1_0 via libggml-cpu)
+first 16 from C reference: -0.02026367 -0.02026367 +0.02026367 -0.02026367 +0.02026367 +0.02026367 +0.02026367 +0.02026367 -0.02026367 +0.02026367 +0.02026367 +0.02026367 -0.02026367 +0.02026367 +0.02026367 -0.02026367 
+
+hand-unpacked (lab05/01, LSB-first): [-0.02026367 -0.02026367 0.02026367 -0.02026367 0.02026367 0.02026367 0.02026367 0.02026367 -0.02026367 0.02026367 0.02026367 0.02026367 -0.02026367 0.02026367 0.02026367 -0.02026367]
+MATCH: bit-exact, all 16 shown positions

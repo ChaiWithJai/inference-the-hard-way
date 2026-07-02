@@ -1,0 +1,13 @@
+# trace: lab00/01-hardware-inventory
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c system_profiler SPHardwareDataType | grep -E "Chip|Memory|Model Name"; sysctl hw.memsize; df -h / | tail -1
+# start: 2026-07-02T03:48:28Z
+# exit: 0
+# end: 2026-07-02T03:48:28Z
+
+2026-07-01 23:48:28.176 system_profiler[79982:20493904] hw.cpufamily: 0x17d5b93a
+      Model Name: MacBook Pro
+      Chip: Apple M4 Pro
+      Memory: 24 GB
+hw.memsize: 25769803776
+/dev/disk3s1s1   460Gi    12Gi    16Gi    43%    459k  169M    0%   /

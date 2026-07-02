@@ -1,0 +1,59 @@
+# trace: lab05/01-parse-gguf-by-hand
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/python dogfood/bin/lab05_parse.py /Users/jaybhagat/ithw/models/Bonsai-8B-gguf/Bonsai-8B-Q1_0.gguf
+# start: 2026-07-02T04:08:06Z
+# exit: 0
+# end: 2026-07-02T04:08:06Z
+
+magic: b'GGUF' version: 3 tensors: 399 kv: 32
+
+--- metadata (selected) ---
+general.architecture = qwen3
+general.name = Bonsai-8B
+qwen3.block_count = 36
+qwen3.context_length = 65536
+qwen3.embedding_length = 4096
+qwen3.feed_forward_length = 12288
+qwen3.attention.head_count = 32
+qwen3.attention.head_count_kv = 8
+qwen3.rope.scaling.original_context_length = 16384
+general.quantization_version = 2
+general.file_type = 40
+
+--- first 20 tensors ---
+output.weight                      shape=(4096, 151669) dtype=41(?) off=0
+output_norm.weight                 shape=(4096,) dtype=0(F32) off=87361344
+token_embd.weight                  shape=(4096, 151669) dtype=41(?) off=87377728
+blk.0.attn_k.weight                shape=(4096, 1024) dtype=41(?) off=174739072
+blk.0.attn_k_norm.weight           shape=(128,) dtype=0(F32) off=175328896
+blk.0.attn_norm.weight             shape=(4096,) dtype=0(F32) off=175329408
+blk.0.attn_output.weight           shape=(4096, 4096) dtype=41(?) off=175345792
+blk.0.attn_q.weight                shape=(4096, 4096) dtype=41(?) off=177705088
+blk.0.attn_q_norm.weight           shape=(128,) dtype=0(F32) off=180064384
+blk.0.attn_v.weight                shape=(4096, 1024) dtype=41(?) off=180064896
+blk.0.ffn_down.weight              shape=(12288, 4096) dtype=41(?) off=180654720
+blk.0.ffn_gate.weight              shape=(4096, 12288) dtype=41(?) off=187732608
+blk.0.ffn_norm.weight              shape=(4096,) dtype=0(F32) off=194810496
+blk.0.ffn_up.weight                shape=(4096, 12288) dtype=41(?) off=194826880
+blk.1.attn_k.weight                shape=(4096, 1024) dtype=41(?) off=201904768
+blk.1.attn_k_norm.weight           shape=(128,) dtype=0(F32) off=202494592
+blk.1.attn_norm.weight             shape=(4096,) dtype=0(F32) off=202495104
+blk.1.attn_output.weight           shape=(4096, 4096) dtype=41(?) off=202511488
+blk.1.attn_q.weight                shape=(4096, 4096) dtype=41(?) off=204870784
+blk.1.attn_q_norm.weight           shape=(128,) dtype=0(F32) off=207230080
+
+distinct dtype enums in file: [0, 41]
+tensor data starts at byte: 5950368 (alignment 32)
+
+target tensor: blk.0.ffn_down.weight shape=(12288, 4096) dtype_enum=41 offset=180654720
+group scale s_g: 0.02026
+first 16 packed bytes: f46e904c9e846510a3d53e3efd6b2d56
+first 16 weights (LSB-first unpack): [-0.02026367 -0.02026367  0.02026367 -0.02026367  0.02026367  0.02026367
+  0.02026367  0.02026367 -0.02026367  0.02026367  0.02026367  0.02026367
+ -0.02026367  0.02026367  0.02026367 -0.02026367]
+unique reconstructed values: [-0.02026367  0.02026367]
+MSB-first vs LSB-first: 64/128 positions differ (lab sample uses numpy default MSB-first; fork dequant is LSB-first)
+
+bits per weight: 1.125
+predicted file size: 1.152 GB ; actual file on disk: 1.159 GB
+every weight is ±scale: True

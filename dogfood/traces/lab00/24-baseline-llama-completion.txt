@@ -1,0 +1,19 @@
+# trace: lab00/24-baseline-llama-completion
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c ~/ithw/llama.cpp/build/bin/llama-completion -m ~/ithw/models/Bonsai-8B-gguf/Bonsai-8B-Q1_0.gguf -p "The memory wall is" -n 64 --simple-io < /dev/null 2>&1 | tail -12
+# start: 2026-07-02T12:17:16Z
+# exit: 0
+# end: 2026-07-02T12:17:20Z
+
+common_perf_print:    sampling time =       4.83 ms
+common_perf_print:    samplers time =       2.83 ms /    76 tokens
+common_perf_print:        load time =    2681.32 ms
+common_perf_print: prompt eval time =      91.98 ms /    12 tokens (    7.66 ms per token,   130.46 tokens per second)
+common_perf_print:        eval time =     587.70 ms /    63 runs   (    9.33 ms per token,   107.20 tokens per second)
+common_perf_print:       total time =     687.80 ms /    75 tokens
+common_perf_print: unaccounted time =       3.29 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)
+common_perf_print:    graphs reused =         63
+llama_memory_breakdown_print: | memory breakdown [MiB]  | total   free     self   model   context   compute    unaccounted |
+llama_memory_breakdown_print: |   - MTL0 (Apple M4 Pro) | 18186 = 7565 + (10619 =  1099 +    9216 +     304) +           1 |
+llama_memory_breakdown_print: |   - Host                |                   227 =    83 +       0 +     144                |
+ggml_metal_free: deallocating

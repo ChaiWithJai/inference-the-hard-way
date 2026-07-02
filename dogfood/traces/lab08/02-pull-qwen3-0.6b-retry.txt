@@ -1,0 +1,8 @@
+# trace: lab08/02-pull-qwen3-0.6b-retry
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/hf download Qwen/Qwen3-0.6B --local-dir /Users/jaybhagat/ithw/models/Qwen3-0.6B
+# start: 2026-07-02T04:33:24Z
+# exit: 0
+# end: 2026-07-02T04:34:28Z
+
+path=/Users/jaybhagat/ithw/models/Qwen3-0.6B

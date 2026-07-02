@@ -1,0 +1,51 @@
+# trace: lab00/17-model-files-on-disk
+# cwd: /Users/jaybhagat/ithw/llama.cpp
+# cmd: sh -c ls -l /Users/jaybhagat/ithw/models/*/ ; du -sh /Users/jaybhagat/ithw/models/* ; df -h / | tail -1
+# start: 2026-07-02T04:00:12Z
+# exit: 0
+# end: 2026-07-02T04:00:12Z
+
+/Users/jaybhagat/ithw/models/Bonsai-1.7B-gguf/:
+total 969984
+drwxr-xr-x@ 5 jaybhagat  staff        160 Jul  1 23:54 assets
+-rw-r--r--@ 1 jaybhagat  staff  248302272 Jul  1 23:55 Bonsai-1.7B-Q1_0.gguf
+-rw-r--r--@ 1 jaybhagat  staff  248302272 Jul  1 23:55 Bonsai-1.7B.gguf
+-rw-r--r--@ 1 jaybhagat  staff      10174 Jul  1 23:54 LICENSE
+-rw-r--r--@ 1 jaybhagat  staff        416 Jul  1 23:54 NOTICE.txt
+-rw-r--r--@ 1 jaybhagat  staff       7027 Jul  1 23:54 README.md
+
+/Users/jaybhagat/ithw/models/Bonsai-8B-gguf/:
+total 4526056
+drwxr-xr-x@ 8 jaybhagat  staff         256 Jul  1 23:51 assets
+-rw-r--r--@ 1 jaybhagat  staff  1158654496 Jul  1 23:53 Bonsai-8B-Q1_0.gguf
+-rw-r--r--@ 1 jaybhagat  staff  1158654496 Jul  1 23:53 Bonsai-8B.gguf
+-rw-r--r--@ 1 jaybhagat  staff       10174 Jul  1 23:51 LICENSE
+-rw-r--r--@ 1 jaybhagat  staff         412 Jul  1 23:51 NOTICE.txt
+-rw-r--r--@ 1 jaybhagat  staff       11676 Jul  1 23:51 README.md
+
+/Users/jaybhagat/ithw/models/Bonsai-8B-mlx-1bit/:
+total 2554832
+-rw-r--r--@ 1 jaybhagat  staff         707 Jul  1 23:53 added_tokens.json
+drwxr-xr-x@ 8 jaybhagat  staff         256 Jul  1 23:53 assets
+-rw-r--r--@ 1 jaybhagat  staff        4063 Jul  1 23:53 chat_template.jinja
+-rw-r--r--@ 1 jaybhagat  staff        3118 Jul  1 23:53 config.json
+-rw-r--r--@ 1 jaybhagat  staff         313 Jul  1 23:53 generation_config.json
+-rw-r--r--@ 1 jaybhagat  staff       10174 Jul  1 23:53 LICENSE
+-rw-r--r--@ 1 jaybhagat  staff     1671853 Jul  1 23:53 merges.txt
+-rw-r--r--@ 1 jaybhagat  staff  1280131424 Jul  1 23:54 model.safetensors
+-rw-r--r--@ 1 jaybhagat  staff       64065 Jul  1 23:53 model.safetensors.index.json
+-rw-r--r--@ 1 jaybhagat  staff         412 Jul  1 23:53 NOTICE.txt
+-rw-r--r--@ 1 jaybhagat  staff       11837 Jul  1 23:53 README.md
+-rw-r--r--@ 1 jaybhagat  staff         613 Jul  1 23:53 special_tokens_map.json
+-rw-r--r--@ 1 jaybhagat  staff         348 Jul  1 23:53 tokenizer_config.json
+-rw-r--r--@ 1 jaybhagat  staff    11422650 Jul  1 23:53 tokenizer.json
+-rw-r--r--@ 1 jaybhagat  staff     2776833 Jul  1 23:53 vocab.json
+
+/Users/jaybhagat/ithw/models/Qwen3-8B-GGUF/:
+total 9819896
+-rw-r--r--@ 1 jaybhagat  staff  5027783488 Jul  1 23:58 Qwen3-8B-Q4_K_M.gguf
+474M	/Users/jaybhagat/ithw/models/Bonsai-1.7B-gguf
+2.2G	/Users/jaybhagat/ithw/models/Bonsai-8B-gguf
+1.2G	/Users/jaybhagat/ithw/models/Bonsai-8B-mlx-1bit
+4.7G	/Users/jaybhagat/ithw/models/Qwen3-8B-GGUF
+/dev/disk3s1s1   460Gi    12Gi   3.4Gi    78%    459k   35M    1%   /

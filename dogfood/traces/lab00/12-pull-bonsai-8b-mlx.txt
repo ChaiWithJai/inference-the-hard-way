@@ -1,0 +1,11 @@
+# trace: lab00/12-pull-bonsai-8b-mlx
+# cwd: /Users/jaybhagat/ithw
+# cmd: /Users/jaybhagat/ithw/venv/bin/hf download prism-ml/Bonsai-8B-mlx-1bit --local-dir /Users/jaybhagat/ithw/models/Bonsai-8B-mlx-1bit
+# start: 2026-07-02T03:53:41Z
+# exit: 0
+# end: 2026-07-02T03:54:49Z
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Still waiting to acquire lock on /Users/jaybhagat/ithw/models/Bonsai-8B-mlx-1bit/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Still waiting to acquire lock on /Users/jaybhagat/ithw/models/Bonsai-8B-mlx-1bit/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+path=/Users/jaybhagat/ithw/models/Bonsai-8B-mlx-1bit

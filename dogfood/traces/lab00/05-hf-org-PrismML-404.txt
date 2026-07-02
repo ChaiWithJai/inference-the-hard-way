@@ -1,0 +1,13 @@
+# trace: lab00/05-hf-org-PrismML-404
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c echo "GET https://huggingface.co/api/organizations/PrismML/overview"; curl -s -o /dev/null -w "HTTP %{http_code}
+" --max-time 15 "https://huggingface.co/api/organizations/PrismML/overview"; echo; echo "GET https://huggingface.co/api/models?author=PrismML"; curl -s --max-time 15 "https://huggingface.co/api/models?author=PrismML"
+# start: 2026-07-02T03:50:01Z
+# exit: 0
+# end: 2026-07-02T03:50:01Z
+
+GET https://huggingface.co/api/organizations/PrismML/overview
+HTTP 404
+
+GET https://huggingface.co/api/models?author=PrismML
+[]

@@ -1,0 +1,26 @@
+# trace: lab00/22-llama-cli-diagnostic-3
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c 
+~/ithw/llama.cpp/build/bin/llama-cli -m ~/ithw/models/Bonsai-8B-gguf/Bonsai-8B-Q1_0.gguf -p "The memory wall is" -n 8 -c 2048 -ngl 99 -no-cnv --simple-io < /dev/null > /tmp/llamacli-diag.log 2>&1 &
+PID=$!
+i=0
+while kill -0 $PID 2>/dev/null && [ $i -lt 48 ]; do sleep 5; i=$((i+1)); done
+if kill -0 $PID 2>/dev/null; then echo "STILL RUNNING after 240s, killing"; kill -9 $PID; else echo "exited on its own"; fi
+echo "--- offload lines:"; grep -E "offload" /tmp/llamacli-diag.log | head -3
+echo "--- perf lines:"; grep -E "perf|eval time|load time" /tmp/llamacli-diag.log | head -6
+echo "--- last 4 lines:"; tail -4 /tmp/llamacli-diag.log
+# start: 2026-07-02T04:38:05Z
+# exit: 0
+# end: 2026-07-02T04:43:53Z
+
+sh: line 5: echo: write error: No space left on device
+sh: line 6: echo: write error: No space left on device
+sh: line 6: 93009 Killed: 9               ~/ithw/llama.cpp/build/bin/llama-cli -m ~/ithw/models/Bonsai-8B-gguf/Bonsai-8B-Q1_0.gguf -p "The memory wall is" -n 8 -c 2048 -ngl 99 -no-cnv --simple-io < /dev/null > /tmp/llamacli-diag.log 2>&1
+STILL RUNNING after 240s, killing
+--- offload lines:
+--- perf lines:
+--- last 4 lines:
+
+> 
+
+> 

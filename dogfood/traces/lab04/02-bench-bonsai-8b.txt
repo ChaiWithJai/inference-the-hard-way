@@ -1,0 +1,13 @@
+# trace: lab04/02-bench-bonsai-8b
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c ~/ithw/llama.cpp/build/bin/llama-bench -m ~/ithw/models/Bonsai-8B-gguf/Bonsai-8B-Q1_0.gguf -p 512 -n 128 2>&1 | tail -6
+# start: 2026-07-02T04:34:17Z
+# exit: 0
+# end: 2026-07-02T04:34:33Z
+
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen3 8B Q1_0                  |   1.07 GiB |     8.19 B | MTL,BLAS   |       8 |           pp512 |        385.05 ± 2.31 |
+| qwen3 8B Q1_0                  |   1.07 GiB |     8.19 B | MTL,BLAS   |       8 |           tg128 |         93.02 ± 3.36 |
+
+build: c85e97a (88)

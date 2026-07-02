@@ -1,0 +1,16 @@
+# trace: lab02/07-forward-pass
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/python dogfood/bin/lab02_forward.py /Users/jaybhagat/ithw/models/Bonsai-8B-mlx-1bit
+# start: 2026-07-02T04:21:33Z
+# exit: 1
+# end: 2026-07-02T04:21:36Z
+
+Traceback (most recent call last):
+  File [35m"/Users/jaybhagat/projects/inference-the-hard-way/dogfood/bin/lab02_forward.py"[0m, line [35m7[0m, in [35m<module>[0m
+    from mlx_lm import load
+  File [35m"/Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx_lm/__init__.py"[0m, line [35m10[0m, in [35m<module>[0m
+    from .generate import batch_generate, generate, stream_generate
+  File [35m"/Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx_lm/generate.py"[0m, line [35m226[0m, in [35m<module>[0m
+    generation_stream = [1;31mmx.new_thread_local_stream[0m(mx.default_device())
+                        [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1;35mAttributeError[0m: [35mmodule 'mlx.core' has no attribute 'new_thread_local_stream'[0m

@@ -1,0 +1,28 @@
+# trace: lab05/02-crosscheck-runtime-dequant
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/python -c 
+import numpy as np
+from gguf import GGUFReader
+from gguf.quants import dequantize
+r = GGUFReader('/Users/jaybhagat/ithw/models/Bonsai-8B-gguf/Bonsai-8B-Q1_0.gguf')
+t = next(t for t in r.tensors if t.name == 'blk.0.ffn_down.weight')
+print('tensor:', t.name, 'ggml type:', t.tensor_type, t.tensor_type.name if hasattr(t.tensor_type,'name') else '')
+w = dequantize(t.data, t.tensor_type)
+print('dequant shape:', w.shape, 'dtype:', w.dtype)
+first = w.reshape(-1)[:16]
+print('runtime first 16:', first)
+mine = np.float32(0.02026367) * (2.0*np.unpackbits(np.frombuffer(bytes.fromhex('f46e904c9e846510a3d53e3efd6b2d56'), dtype=np.uint8), bitorder='little').astype(np.float32) - 1.0)
+print('mine    first 16:', mine[:16])
+print('bit-exact match:', bool(np.array_equal(first.astype(np.float32), mine[:16])))
+
+# start: 2026-07-02T04:08:35Z
+# exit: 1
+# end: 2026-07-02T04:08:39Z
+
+Traceback (most recent call last):
+  File [35m"<string>"[0m, line [35m8[0m, in [35m<module>[0m
+    w = dequantize(t.data, t.tensor_type)
+  File [35m"/Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/gguf/quants.py"[0m, line [35m75[0m, in [35mdequantize[0m
+    raise NotImplementedError(f"Dequantization for {qtype.name} is not yet implemented")
+[1;35mNotImplementedError[0m: [35mDequantization for Q1_0 is not yet implemented[0m
+tensor: blk.0.ffn_down.weight ggml type: 41 Q1_0

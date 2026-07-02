@@ -1,0 +1,33 @@
+# trace: lab00/06-hf-org-prism-ml-exists
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c echo "GET https://huggingface.co/api/models?author=prism-ml (ids only)"; curl -s --max-time 20 "https://huggingface.co/api/models?author=prism-ml&limit=100" | python3 -c "import json,sys; [print(m[\"id\"]) for m in json.load(sys.stdin)]"
+# start: 2026-07-02T03:50:01Z
+# exit: 0
+# end: 2026-07-02T03:50:01Z
+
+GET https://huggingface.co/api/models?author=prism-ml (ids only)
+prism-ml/Bonsai-8B-gguf
+prism-ml/Ternary-Bonsai-8B-gguf
+prism-ml/Bonsai-4B-gguf
+prism-ml/Ternary-Bonsai-8B-mlx-2bit
+prism-ml/Ternary-Bonsai-8B-unpacked
+prism-ml/Ternary-Bonsai-1.7B-mlx-2bit
+prism-ml/Ternary-Bonsai-4B-gguf
+prism-ml/bonsai-image-binary-4B-mlx-1bit
+prism-ml/bonsai-image-binary-4B-gemlite-1bit
+prism-ml/bonsai-image-ternary-4B-unpacked
+prism-ml/bonsai-image-ternary-4B-gemlite-2bit
+prism-ml/bonsai-image-ternary-4B-mlx-2bit
+prism-ml/Bonsai-8B-mlx-1bit
+prism-ml/Bonsai-8B-unpacked
+prism-ml/Bonsai-4B-mlx-1bit
+prism-ml/Bonsai-4B-unpacked
+prism-ml/Bonsai-1.7B-gguf
+prism-ml/Bonsai-1.7B-mlx-1bit
+prism-ml/Bonsai-1.7B-unpacked
+prism-ml/Ternary-Bonsai-4B-unpacked
+prism-ml/Ternary-Bonsai-4B-mlx-2bit
+prism-ml/Ternary-Bonsai-1.7B-unpacked
+prism-ml/Bonsai-8B-AWQ-4-bit
+prism-ml/Ternary-Bonsai-1.7B-gguf
+prism-ml/bonsai-image-binary-4B-unpacked

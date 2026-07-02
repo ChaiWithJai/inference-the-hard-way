@@ -1,0 +1,22 @@
+# trace: lab01/01-tokenizer-steps
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/python dogfood/bin/lab01_tokenizer.py
+# start: 2026-07-02T03:52:34Z
+# exit: 0
+# end: 2026-07-02T03:52:58Z
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ids: [785, 10226, 8038, 4436, 944, 279, 20380, 13, 1084, 594, 279, 7912, 429, 5485, 432, 5001, 13]
+tokens: ['The', 'Ġsweet', 'Ġscience', 'Ġisn', "'t", 'Ġthe', 'Ġpunch', '.', 'ĠIt', "'s", 'Ġthe', 'Ġeye', 'Ġthat', 'Ġsaw', 'Ġit', 'Ġcoming', '.']
+decoded: The sweet science isn't the punch. It's the eye that saw it coming.
+round-trip equal: True
+'Bhagavathi' -> ['B', 'h', 'ag', 'av', 'athi'] (5 tokens)
+'1847293650' -> ['1', '8', '4', '7', '2', '9', '3', '6', '5', '0'] (10 tokens)
+'the' -> ['the'] (1 tokens)
+'Vipassana' -> ['V', 'ip', 'ass', 'ana'] (4 tokens)
+'श्रद्धा' -> ['à¤¶', 'à¥įà¤°', 'à¤¦', 'à¥įà¤', '§', 'à¤¾'] (6 tokens)
+~500-word prompt words: 550
+~500-word prompt tokens: 550
+typical reply tokens: 32
+verify all round-trips: True
+vocab size: 151643 (len incl. added tokens: 151669 )

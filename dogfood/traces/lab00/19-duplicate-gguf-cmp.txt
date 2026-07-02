@@ -1,0 +1,10 @@
+# trace: lab00/19-duplicate-gguf-cmp
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c ls -l ~/ithw/models/Bonsai-8B-gguf/*.gguf | awk "{print \$5, \$9}"; cmp ~/ithw/models/Bonsai-8B-gguf/Bonsai-8B-Q1_0.gguf ~/ithw/models/Bonsai-8B-gguf/Bonsai-8B.gguf && echo "cmp: files are byte-identical"
+# start: 2026-07-02T04:30:28Z
+# exit: 0
+# end: 2026-07-02T04:30:33Z
+
+1158654496 /Users/jaybhagat/ithw/models/Bonsai-8B-gguf/Bonsai-8B-Q1_0.gguf
+1158654496 /Users/jaybhagat/ithw/models/Bonsai-8B-gguf/Bonsai-8B.gguf
+cmp: files are byte-identical

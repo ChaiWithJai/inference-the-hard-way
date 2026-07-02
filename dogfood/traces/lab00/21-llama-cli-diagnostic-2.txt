@@ -1,0 +1,11 @@
+# trace: lab00/21-llama-cli-diagnostic-2
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c timeout 240 ~/ithw/llama.cpp/build/bin/llama-cli -m ~/ithw/models/Bonsai-8B-gguf/Bonsai-8B-Q1_0.gguf -p "The memory wall is" -n 8 -c 2048 -ngl 99 -no-cnv --simple-io < /dev/null > /tmp/llamacli-diag.log 2>&1; echo "exit: $?"; echo "--- offload/perf/output lines:"; grep -E "offloaded|perf |eval time|load time|prompt eval|The memory wall" /tmp/llamacli-diag.log; echo "--- last 6 lines:"; tail -6 /tmp/llamacli-diag.log
+# start: 2026-07-02T04:37:21Z
+# exit: 0
+# end: 2026-07-02T04:37:21Z
+
+exit: 127
+--- offload/perf/output lines:
+--- last 6 lines:
+sh: timeout: command not found

@@ -1,0 +1,8 @@
+# trace: lab00/20-llama-cli-diagnostic
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c timeout 240 ~/ithw/llama.cpp/build/bin/llama-cli -m ~/ithw/models/Bonsai-8B-gguf/Bonsai-8B-Q1_0.gguf -p "The memory wall is" -n 8 -c 2048 -ngl 99 -no-cnv --simple-io < /dev/null 2>&1 | grep -E "offloaded|perf|eval|load time|sampling|^The" | head -12; echo "exit-or-timeout done"
+# start: 2026-07-02T04:36:47Z
+# exit: 0
+# end: 2026-07-02T04:36:47Z
+
+exit-or-timeout done

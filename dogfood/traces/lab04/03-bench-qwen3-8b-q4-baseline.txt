@@ -1,0 +1,13 @@
+# trace: lab04/03-bench-qwen3-8b-q4-baseline
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c ~/ithw/llama.cpp/build/bin/llama-bench -m ~/ithw/models/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf -p 512 -n 128 2>&1 | tail -6
+# start: 2026-07-02T04:35:10Z
+# exit: 0
+# end: 2026-07-02T04:35:38Z
+
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen3 8B Q4_K - Medium         |   4.68 GiB |     8.19 B | MTL,BLAS   |       8 |           pp512 |        349.86 ± 0.65 |
+| qwen3 8B Q4_K - Medium         |   4.68 GiB |     8.19 B | MTL,BLAS   |       8 |           tg128 |         40.70 ± 0.21 |
+
+build: c85e97a (88)

@@ -1,0 +1,10 @@
+# trace: lab00/13-pull-bonsai-1.7b-gguf
+# cwd: /Users/jaybhagat/ithw
+# cmd: /Users/jaybhagat/ithw/venv/bin/hf download prism-ml/Bonsai-1.7B-gguf --local-dir /Users/jaybhagat/ithw/models/Bonsai-1.7B-gguf
+# start: 2026-07-02T03:54:49Z
+# exit: 0
+# end: 2026-07-02T03:55:20Z
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Still waiting to acquire lock on /Users/jaybhagat/ithw/models/Bonsai-1.7B-gguf/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+path=/Users/jaybhagat/ithw/models/Bonsai-1.7B-gguf

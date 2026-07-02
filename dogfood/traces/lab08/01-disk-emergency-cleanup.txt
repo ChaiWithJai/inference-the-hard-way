@@ -1,0 +1,24 @@
+# trace: lab08/01-disk-emergency-cleanup
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c 
+echo "before:"; df -h / | tail -1
+du -sh ~/.cache/huggingface 2>/dev/null
+du -sh ~/ithw/mlx/build 2>/dev/null
+rm -rf ~/.cache/huggingface/hub
+rm -f ~/ithw/models/Bonsai-8B-gguf/Bonsai-8B.gguf
+rm -rf ~/ithw/mlx/build
+~/ithw/venv/bin/pip cache purge 2>&1 | tail -1
+brew cleanup -s 2>/dev/null | tail -1
+echo "after:"; df -h / | tail -1
+# start: 2026-07-02T04:32:42Z
+# exit: 0
+# end: 2026-07-02T04:32:58Z
+
+before:
+/dev/disk3s1s1   460Gi    12Gi   631Mi    96%    459k  6.5M    7%   /
+ 17M	/Users/jaybhagat/.cache/huggingface
+469M	/Users/jaybhagat/ithw/mlx/build
+Files removed: 8 (472 kB)
+==> This operation has freed approximately 343.9MB of disk space.
+after:
+/dev/disk3s1s1   460Gi    12Gi   2.5Gi    83%    459k   26M    2%   /

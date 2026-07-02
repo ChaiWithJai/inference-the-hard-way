@@ -1,0 +1,19 @@
+# trace: lab02/02-pip-mlx-no-1bit
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/python -c 
+import mlx.core as mx
+import mlx_lm
+print('mlx_lm', mlx_lm.__version__)
+try:
+    w = mx.random.normal((128,128))
+    mx.quantize(w, group_size=128, bits=1)
+    print('bits=1 OK')
+except Exception as e:
+    print('bits=1 FAILED:', e)
+
+# start: 2026-07-02T03:54:22Z
+# exit: 0
+# end: 2026-07-02T03:54:24Z
+
+mlx_lm 0.31.3
+bits=1 FAILED: [quantize] The requested number of bits 1 is not supported. The supported bits are 2, 3, 4, 5, 6 and 8.
