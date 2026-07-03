@@ -1,0 +1,69 @@
+# trace: lab02/09-forward-pass-v2
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/python dogfood/bin/lab02_forward.py /Users/jaybhagat/ithw/models/Bonsai-8B-mlx-1bit
+# start: 2026-07-02T04:22:23Z
+# exit: 0
+# end: 2026-07-02T04:22:26Z
+
+Model(
+  (model): Qwen3Model(
+    (embed_tokens): QuantizedEmbedding(151669, 4096, group_size=128, bits=1, mode=affine)
+    (layers.0): TransformerBlock(
+      (self_attn): Attention(
+        (q_proj): QuantizedLinear(input_dims=4096, output_dims=4096, bias=False, group_size=128, bits=1, mode=affine)
+        (k_proj): QuantizedLinear(input_dims=4096, output_dims=1024, bias=False, group_size=128, bits=1, mode=affine)
+        (v_proj): QuantizedLinear(input_dims=4096, output_dims=1024, bias=False, group_size=128, bits=1, mode=affine)
+        (o_proj): QuantizedLinear(input_dims=4096, output_dims=4096, bias=False, group_size=128, bits=1, mode=affine)
+        (q_norm): RMSNorm(128, eps=1e-06)
+        (k_norm): RMSNorm(128, eps=1e-06)
+        (rope): YarnRoPE()
+      )
+      (mlp): MLP(
+        (gate_proj): QuantizedLinear(input_dims=4096, output_dims=12288, bias=False, group_size=128, bits=1, mode=affine)
+        (down_proj): QuantizedLinear(input_dims=12288, output_dims=4096, bias=False, group_size=128, bits=1, mode=affine)
+        (up_proj): QuantizedLinear(input_dims=4096, output_dims=12288, bias=False, group_size=128, bits=1, mode=affine)
+      )
+      (input_layernorm): RMSNorm(4096, eps=1e-06)
+      (post_attention_layernorm): RMSNorm(4096, eps=1e-06)
+    )
+    (layers.1): TransformerBlock(
+      (self_attn): Attention(
+        (q_proj): QuantizedLinear(input_dims=4096, output_dims=4096, bias=False, group_size=128, bits=1, mode=affine)
+        (k_proj): QuantizedLinear(input_dims=4096, output_dims=1024, bias=False, group_size=128, bits=1, mode=affine)
+        (v_proj): QuantizedLinear(input_dims=4096, output_dims=1024, bias=False, group_size=128, bits=1, mode=affine)
+        (o_proj): QuantizedLinear(input_dims=4096, output_dims=4096, bias=False, group_size=128, bits=1, mode=affine)
+        (q_norm): RMSNorm(128, eps=1e-06)
+        (k_norm): RMSNorm(128, eps=1e-06)
+        (rope): YarnRoPE()
+      )
+      (mlp): MLP(
+        (gate_proj): QuantizedLinear(input_dims=4096, output_dims=12288, bias=False, group_size=128, bits=1, mode=affine)
+        (down_proj): QuantizedLinear(input_dims=12288, output_dims=4096, bias=False, group_size=128, bits=1, mode=affine)
+        (up_proj): QuantizedLinear(input_dims=4096, output_dims=12288, bias=False, group_size=128, bits=1, mode=affine)
+      )
+      (input_layernorm): RMSNorm(4096, eps=1e-06)
+      (post_attention_layernorm): RMSNorm(4096, eps=1e-06)
+    )
+    (layers.2): TransformerBlock(
+      (self_attn): Attention(
+        (q_proj): QuantizedLinear(input_dims=4096, output_dims=4096, bias=False, group_size=128, bits=1, mode=affine)
+        (k_proj): QuantizedLinear(input_dims=4096, output_dims=1024, bias=False, group_size=128, bits=1, mode=affine)
+        (v_proj): QuantizedLinear(input_dims=4096, output_dims=1024, bias=False, group_size=128, bits=1, mode=affine)
+        (o_proj): QuantizedLinear(input_dims=4096, output_dims=4096, bias=False, group_size=128, bits=1, mode=affine)
+        (q_norm): RMSNor
+...[model repr truncated in trace; full length 42063 chars]
+q_proj out: 4096 -> query heads: 32
+k_proj out: 1024 -> kv heads: 8
+n layers: 36
+logits shape: (1, 4, 151669)
+argmax next token: ' main'
+' main'                  p=0.0848
+' same'                  p=0.0671
+'1'                      p=0.0284
+'5'                      p=0.0265
+' only'                  p=0.0247
+' maximum'               p=0.0241
+' result'                p=0.0213
+' '                      p=0.0192
+' largest'               p=0.0191
+' highest'               p=0.0182

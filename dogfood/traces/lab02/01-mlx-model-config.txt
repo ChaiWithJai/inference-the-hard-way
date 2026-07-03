@@ -1,0 +1,20 @@
+# trace: lab02/01-mlx-model-config
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c curl -s --max-time 15 "https://huggingface.co/prism-ml/Bonsai-8B-mlx-1bit/raw/main/config.json" | python3 -c "import json,sys; c=json.load(sys.stdin); print(json.dumps({k:c[k] for k in c if k in (\"quantization\",\"quantization_config\",\"model_type\",\"num_hidden_layers\",\"num_attention_heads\",\"num_key_value_heads\",\"head_dim\",\"vocab_size\",\"max_position_embeddings\")}, indent=1))"
+# start: 2026-07-02T03:53:42Z
+# exit: 0
+# end: 2026-07-02T03:53:42Z
+
+{
+ "vocab_size": 151669,
+ "max_position_embeddings": 65536,
+ "num_hidden_layers": 36,
+ "num_attention_heads": 32,
+ "num_key_value_heads": 8,
+ "head_dim": 128,
+ "model_type": "qwen3",
+ "quantization": {
+  "group_size": 128,
+  "bits": 1
+ }
+}

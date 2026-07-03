@@ -1,0 +1,31 @@
+# trace: lab07/03-energy-corollary-from-model-card
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: python3 -c 
+# [WP] D.3 formula, per docs/07: energy/token = power / (3.6 x rate)
+# The public model card (trace lab09/01) gives E_tg, not watts:
+#   M4 Pro Metal: Bonsai 0.091 mWh/tok, FP16 baseline 0.471 mWh/tok, advantage 5.1x
+# and its M4 Pro throughput row gives tg 85 (Bonsai) and 16 (FP16).
+# Inverting the formula: implied power = E_tg x 3.6 x rate
+b_p = 0.091*3.6*85
+f_p = 0.471*3.6*16
+print(f'implied Bonsai power on M4 Pro Metal: {b_p:.1f} W')
+print(f'implied FP16   power on M4 Pro Metal: {f_p:.1f} W')
+print(f'energy advantage from the card: {0.471/0.091:.1f}x')
+print('reading: implied draw is nearly equal (27.8 vs 27.1 W), so the 5.2x')
+print('energy win comes almost entirely from tokens finishing 5.3x faster,')
+print('which is the exact reconciliation lab 07 step 4 and lab 10 question 4 ask for.')
+print('note: the course quotes 31.9 vs 23.3 W on MLX; the card rows here are Metal/llama.cpp,')
+print('a different backend, so the numbers are consistent in kind, not directly comparable.')
+
+# start: 2026-07-02T12:35:43Z
+# exit: 0
+# end: 2026-07-02T12:35:43Z
+
+implied Bonsai power on M4 Pro Metal: 27.8 W
+implied FP16   power on M4 Pro Metal: 27.1 W
+energy advantage from the card: 5.2x
+reading: implied draw is nearly equal (27.8 vs 27.1 W), so the 5.2x
+energy win comes almost entirely from tokens finishing 5.3x faster,
+which is the exact reconciliation lab 07 step 4 and lab 10 question 4 ask for.
+note: the course quotes 31.9 vs 23.3 W on MLX; the card rows here are Metal/llama.cpp,
+a different backend, so the numbers are consistent in kind, not directly comparable.

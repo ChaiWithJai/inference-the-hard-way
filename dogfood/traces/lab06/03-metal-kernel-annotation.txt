@@ -1,0 +1,90 @@
+# trace: lab06/03-metal-kernel-annotation
+# cwd: /Users/jaybhagat/ithw/llama.cpp
+# cmd: manual annotation of ggml/src/ggml-metal/ggml-metal.metal (reading lab);
+#      all line numbers verified by grep/sed in this session, quotes are verbatim
+# start: 2026-07-02T04:05:00Z
+# exit: 0
+# end: 2026-07-02T04:12:00Z
+
+Lab 06 step 2: the five questions, answered against the fork's Metal source.
+File: ggml/src/ggml-metal/ggml-metal.metal (PrismML-Eng/llama.cpp fork).
+
+Q1. Where does one thread's work start — which rows/groups does it own?
+    kernel_mul_mv_q1_0_f32_impl, lines 3554-3618.
+      line 3571:  const int first_row = (r0 * NSG + sgitg) * nr0;
+        -> each simdgroup owns nr0 consecutive output rows.
+      lines 3589-3591:  const short ix = (tiisg/8);  const short il = (tiisg%8)*16;
+        -> within a simdgroup, each of 32 threads owns a 16-weight slice of a
+           128-weight group; 8 threads cover one group, 4 groups in flight.
+      line 3594:  for (int ib = ix; ib < nb; ib += N_SIMDWIDTH/8)
+        -> the thread strides over groups of its row(s).
+
+Q2. Where is the FP16 group scale loaded?
+    block_q_n_dot_y (Q1_0 overload), lines 3250-3276.
+      line 3276:  return qb_curr->d * (2.0f * acc - sumy);
+        -> the scale `d` (ggml_half, block_q1_0.d from ggml-common.h:180-184)
+           is read once per group and applied once, after accumulation.
+
+Q3. Where are the packed sign bits loaded, and what unpacks them?
+      line 3251:  device const uint8_t * qs = qb_curr->qs + il / 8;
+      lines 3252-3253:  const uint8_t b0 = qs[0];  const uint8_t b1 = qs[1];
+        -> two packed bytes (16 sign bits) loaded per thread per pass.
+      lines 3257-3273:  acc += select(0.0f, yl[k], bool(b0 & 0x01)); ... (0x80)
+        -> the "unpack" is a bit mask per position feeding a conditional add.
+           LSB-first within each byte, matching dequantize_row_q1_0
+           (ggml/src/ggml-quants.c:415-432).
+
+Q4. Where does the multiply-accumulate happen, and in what precision?
+    Nuance the lab's sketch does not show: there is NO per-weight multiply.
+    The kernel accumulates acc = sum of activations where bit==1 (fp32,
+    lines 3255-3273) and uses the identity
+        sum_j d*(2b_j-1)*y_j = d * (2*sum_{b_j=1} y_j - sum_j y_j)
+    at line 3276: d * (2.0f*acc - sumy). One multiply per 16 weights instead
+    of 16. Accumulation is float (fp32); cross-thread reduction is
+    simd_sum(sumf[row]) at line 3612.
+
+Q5. Is a full FP16 weight tensor ever materialized? No.
+    The only weight-side reads in the hot path are the two packed bytes
+    (lines 3251-3253) and the fp16 scale (line 3276), both into registers.
+    The only staged array is yl[16] — activations, not weights (line 3586).
+    No buffer of dequantized weights is written anywhere in
+    kernel_mul_mv_q1_0_f32_impl (3554-3618). The separate dequantize_q1_0
+    at lines 122-153 exists for cpy/get_rows paths (7593, 10200), not for
+    the matmul hot path. Whitepaper Appendix A claim: CONFIRMED in source.
+
+Lab 06 step 3: contrast with Q4_0.
+    block_q4_0 overload of block_q_n_dot_y (same file):
+      float d = qb_curr->d;
+      acc[0] += yl[i+0] * (qs[i/2] & 0x000F);   // 4-bit nibble * activation
+      ...
+      return d * (sumy * -8.f + acc[0]+acc[1]+acc[2]+acc[3]);
+    Same skeleton (per-group scale, masked unpack, algebraic offset fold:
+    -8*sumy plays the role Q1_0's -sumy plays). What differs is only the
+    unpack: nibble masks with real multiplies vs 1-bit masks with
+    conditional adds. "Custom kernel work" = a new unpack path inside an
+    existing skeleton, exactly as the lab claims.
+
+Lab 06 step 4: backend surface area (from the fork's own history,
+    trace lab06/02-deepen-clone-for-archaeology.txt):
+      9f31ffc  Add Q1_0/Q2_0 quantization: type definition and CPU backend
+      0eed534  Add Q2_0 Metal backend
+      e380897  cuda: Q2_0
+      13dec14  vulkan: Q2_0
+      c9d528d  ggml-cpu: AVX-512-VNNI dot-products for Q1_0/Q2_0
+      576fdf6  cuda: opt-in Hopper wgmma path for Q1_0 prefill (sm_90a)
+    Plus the separate PrismML-Eng/mlx and PrismML-Eng/mlx-swift forks.
+    Each backend is an independent implementation, as WP Appendix A says.
+
+# correction appended after adversarial verification (2026-07-02):
+# The step 4 list above misquotes commit subjects. The verbatim subjects in
+# trace lab06/02-deepen-clone-for-archaeology.txt are:
+#   9f31ffc  Add Q2_0 quantization: type definition and CPU backend
+#   0eed534  Add Q2_0 Metal backend
+#   e380897  cuda: Q2_0
+#   13dec14  vulkan: Q2_0
+#   c9d528d  ggml-cpu: AVX-512-VNNI dot-products for Q1_0/Q2_0 (#37)
+#   576fdf6  cuda: opt-in Hopper wgmma path for Q1_0 prefill (sm_90a)
+#   ca01960  ggml-cpu: Optimized x86 and generic cpu q1_0 dot (follow up) (#21636)
+# In particular, 9f31ffc is a Q2_0 commit, not "Add Q1_0/Q2_0 quantization"
+# as line 69 above states. Q1_0's original addition is not in the 80-commit
+# window fetched in lab06/02; it sits deeper in the fork's history.

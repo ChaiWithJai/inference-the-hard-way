@@ -1,0 +1,24 @@
+# trace: lab00/18-baseline-run
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c ~/ithw/llama.cpp/build/bin/llama-cli -m ~/ithw/models/Bonsai-8B-gguf/*.gguf -p "The memory wall is" -n 64 -no-cnv 2>&1 | tail -25
+# start: 2026-07-02T04:00:42Z
+# exit: 0
+# end: 2026-07-02T04:00:54Z
+
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_init: loaded in 9.211 sec
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   MTL0
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple9  (1009)
+ggml_metal_device_init: GPU family: MTLGPUFamilyCommon3 (3003)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 19069.67 MB
+error: invalid argument: /Users/jaybhagat/ithw/models/Bonsai-8B-gguf/Bonsai-8B.gguf

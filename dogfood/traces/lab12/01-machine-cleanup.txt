@@ -1,0 +1,21 @@
+# trace: lab12/01-machine-cleanup
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c 
+echo "before:"; df -h / | tail -1; du -sh ~/ithw 2>/dev/null
+rm -rf ~/ithw
+rm -f /tmp/dq_harness /tmp/dq_harness.c /tmp/diag-salvage.txt /tmp/capstone.log
+brew uninstall cmake 2>&1 | tail -1
+rm -rf ~/.cache/huggingface 2>/dev/null
+echo "after:"; df -h / | tail -1
+echo "what the run leaves on the machine: only this repo (incl. dogfood/ traces, notes, capstone) and Homebrew python@3.13 which was already installed"
+# start: 2026-07-02T12:26:01Z
+# exit: 0
+# end: 2026-07-02T12:26:17Z
+
+before:
+/dev/disk3s1s1   460Gi    12Gi   6.7Gi    64%    459k   70M    1%   /
+8.8G	/Users/jaybhagat/ithw
+Uninstalling /opt/homebrew/Cellar/cmake/4.3.4... (4,041 files, 65.0MB)
+after:
+/dev/disk3s1s1   460Gi    12Gi    16Gi    43%    459k  163M    0%   /
+what the run leaves on the machine: only this repo (incl. dogfood/ traces, notes, capstone) and Homebrew python@3.13 which was already installed

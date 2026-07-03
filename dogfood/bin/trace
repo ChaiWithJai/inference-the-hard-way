@@ -1,0 +1,29 @@
+#!/bin/zsh
+# Usage: trace <lab> <slug> <command...>
+# Runs the command, captures stdout+stderr, writes a trace file with header to
+# dogfood/traces/<lab>/<NN>-<slug>.txt (NN auto-increments per lab).
+set -u
+DOG="$(cd "$(dirname "$0")/.." && pwd)"
+LAB="$1"; SLUG="$2"; shift 2
+DIR="$DOG/traces/$LAB"
+mkdir -p "$DIR"
+N=$(printf "%02d" $(( $(ls "$DIR" 2>/dev/null | wc -l) + 1 )))
+OUT="$DIR/$N-$SLUG.txt"
+START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+TMP=$(mktemp)
+"$@" >"$TMP" 2>&1
+EXIT=$?
+END=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+{
+  echo "# trace: $LAB/$N-$SLUG"
+  echo "# cwd: $PWD"
+  echo "# cmd: $*"
+  echo "# start: $START"
+  echo "# exit: $EXIT"
+  echo "# end: $END"
+  echo
+  cat "$TMP"
+} > "$OUT"
+rm -f "$TMP"
+cat "$OUT"
+exit $EXIT

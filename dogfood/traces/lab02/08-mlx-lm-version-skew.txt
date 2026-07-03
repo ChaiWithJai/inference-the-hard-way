@@ -1,0 +1,17 @@
+# trace: lab02/08-mlx-lm-version-skew
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c 
+V=$HOME/ithw/venv
+for ver in 0.31.0 0.30.4 0.30.0 0.28.3; do
+  echo "--- trying mlx-lm==$ver"
+  $V/bin/pip install -q "mlx-lm==$ver" 2>&1 | tail -1
+  if $V/bin/python -c "from mlx_lm import load" 2>/dev/null; then echo "mlx-lm $ver imports OK against fork mlx"; break; fi
+  $V/bin/python -c "from mlx_lm import load" 2>&1 | tail -1
+done
+# start: 2026-07-02T04:22:09Z
+# exit: 0
+# end: 2026-07-02T04:22:13Z
+
+--- trying mlx-lm==0.31.0
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m To update, run: [0m[32;49m/Users/jaybhagat/ithw/venv/bin/python3.13 -m pip install --upgrade pip[0m
+mlx-lm 0.31.0 imports OK against fork mlx

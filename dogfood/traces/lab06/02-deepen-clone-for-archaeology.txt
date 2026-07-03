@@ -1,0 +1,39 @@
+# trace: lab06/02-deepen-clone-for-archaeology
+# cwd: /Users/jaybhagat/ithw/llama.cpp
+# cmd: sh -c git fetch --deepen=80 origin 2>&1 | tail -2; git log --oneline | head -30
+# start: 2026-07-02T03:58:17Z
+# exit: 0
+# end: 2026-07-02T03:58:21Z
+
+ * [new tag]         prism-b8846-d104cf1 -> prism-b8846-d104cf1
+ * [new tag]         prism-b8849-747eb36 -> prism-b8849-747eb36
+c85e97a cuda: reject Blackwell in the hopper wgmma gate (#47)
+937c4bd Merge #45: Hopper wgmma review follow-up (multi-GPU correctness + hardening)
+b9729ca cuda: clang-format the hopper-q1 path
+f83ba70 cuda: hopper path review follow-up — multi-GPU correctness + hardening
+9b98ac8 Merge pull request #39 from PrismML-Eng/feat/cuda-hopper-q1-wgmma
+0ce8b19 cuda: extend Hopper wgmma path to Q2_0
+576fdf6 cuda: opt-in Hopper wgmma path for Q1_0 prefill (sm_90a)
+f830a7a Merge pull request #38 from PrismML-Eng/fix/q2_0-vnni-arch-x86
+8505137 cpu: move Q2_0 AVX-512-VNNI dot into arch/x86, restore generic scalar
+c9d528d ggml-cpu: AVX-512-VNNI dot-products for Q1_0/Q2_0 (#37)
+747eb36 Merge pull request #32 from Vort3xed/vulkan-q2_0-kernel
+990eb9c fix: fp32_to_fp16 saturates finite overflow to inf
+13dec14 vulkan: Q2_0
+d104cf1 release-prism: install spirv-headers for ubuntu-arm64 vulkan build
+e380897 cuda: Q2_0
+0eed534 Add Q2_0 Metal backend
+9f31ffc Add Q2_0 quantization: type definition and CPU backend
+7e2a218 Add release-prism workflow
+ca01960 ggml-cpu: Optimized x86 and generic cpu q1_0 dot (follow up) (#21636)
+9e5647a server: Expose `media_tag` on /props endpoint. (#22028)
+4f02d47 model : refactor bias tensor variable names (#22079)
+23b8cc4 android : libcommon -> libllama-common (#22076)
+59accc8 ggml-backend-meta: add multi-segment read support in get_tensor (#22063)
+83d58e0 ci : free disk space for rocm release (#22012)
+89a5474 convert : fix (ignore for now) typings errors (#22002)
+fd1c0ec llama: fit ctx size for CPU only (#21568)
+45cac7c ggml-webgpu: fix compiler warnings and refactor FlashAttention encoding (#21052)
+b94050e CUDA: use LRU based eviction for cuda graphs (#21611)
+a279d0f ci : add android arm64 build and release (#21647)
+268d61e mtmd: add missing struct tag (#22023)

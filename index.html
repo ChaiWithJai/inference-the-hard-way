@@ -57,6 +57,9 @@ body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body
 .nav-item .ni-check.done{background:var(--olive); border-color:var(--olive)}
 .nav-item .ni-check.done::after{content:"✓"; font-size:9px; color:#eef0e8; font-weight:700}
 .nav-item .ni-check:hover{border-color:#8a8069}
+.nav-item.optional .ni-title{color:#a89c8a}
+.nav-item.optional.active .ni-title{color:#fff}
+.nav-item.optional .ni-num{color:#8a7a55}
 
 .side-foot{padding:14px 20px; border-top:1px solid #38332e; flex:none}
 .side-foot p{font-family:var(--mono); font-size:10px; color:#7d7364; line-height:1.6; margin:0}
@@ -71,6 +74,7 @@ body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body
 
 .lab-header{display:flex; align-items:flex-start; gap:18px; margin-bottom:8px}
 .lab-badge{font-family:var(--mono); font-size:13px; font-weight:600; color:var(--paper); background:var(--oxblood); padding:6px 10px; border-radius:3px; flex:none; letter-spacing:0.03em; margin-top:4px}
+.lab-badge.primer{background:var(--ochre)}
 .md h1{font-family:var(--disp); font-weight:700; font-size:32px; letter-spacing:-0.02em; line-height:1.12; margin:0 0 26px}
 
 .md h2{font-family:var(--disp); font-weight:600; font-size:19px; letter-spacing:-0.01em; margin:38px 0 14px; padding-bottom:9px; border-bottom:1px solid var(--hair); display:flex; align-items:center; gap:10px}
@@ -100,12 +104,44 @@ body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body
 .callout-objective{background:var(--card); border-left:3px solid var(--ink)}
 .callout-verify{background:rgba(85,106,67,.08); border:1px solid rgba(85,106,67,.3); border-left:3px solid var(--olive)}
 .callout-verify .co-tag{color:var(--olive)}
+.callout-model{background:var(--card); border-left:3px solid var(--ochre)}
+.callout-model .co-tag{color:var(--ochre)}
+.callout-model .md-inline p{font-size:16px; line-height:1.55}
+.callout-unload{background:rgba(107,42,36,.06); border:1px solid rgba(107,42,36,.24); border-left:3px solid var(--oxblood)}
+.callout-unload .co-tag{color:var(--oxblood-br)}
+.callout-unload .md-inline ul{margin-bottom:0}
+.callout-unload .md-inline li{margin-bottom:10px}
+.callout-unload .md-inline li:last-child{margin-bottom:0}
+.callout-check{background:rgba(85,106,67,.08); border:1px solid rgba(85,106,67,.3); border-left:3px solid var(--olive)}
+.callout-check .co-tag{color:var(--olive)}
+.callout-check .md-inline ol{margin-bottom:0}
+.callout-check .md-inline li{margin-bottom:9px}
+.callout-check .md-inline li:last-child{margin-bottom:0}
+.callout-check .md-inline em{color:var(--muted); display:block; margin-top:2px}
 .callout-say{background:var(--ink); border-color:#000; color:#eee7dc}
 .callout-say .co-tag{color:#c9a691}
 .callout-say .md-inline p{color:#eee7dc; margin:0}
 .callout-say .md-inline strong{color:#fff}
 .co-tag{font-family:var(--mono); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:9px; display:flex; align-items:center; gap:8px}
 .co-tag::before{content:"—"}
+
+/* dogfood worked examples (appendix disclosure) */
+.dogfood{margin:46px 0 0; padding-top:26px; border-top:3px double var(--hair)}
+.dogfood-sum{list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--hair); border-radius:4px; padding:14px 18px}
+.dogfood-sum::-webkit-details-marker{display:none}
+.dogfood-sum:hover{border-color:var(--ink)}
+.dogfood-sum .df-tag{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink); display:flex; align-items:center; gap:8px}
+.dogfood-sum .df-tag::before{content:"—"; color:var(--oxblood)}
+.dogfood-sum .df-note{font-family:var(--mono); font-size:10.5px; color:var(--muted); flex:1}
+.dogfood-sum .df-chev{font-family:var(--mono); font-size:12px; color:var(--muted); flex:none; transition:transform .2s ease}
+.dogfood[open] .df-chev{transform:rotate(90deg)}
+.dogfood-body{padding:14px 2px 0}
+.callout-incident{background:rgba(107,42,36,.15); border:1px solid rgba(107,42,36,.45); border-left:4px solid var(--oxblood)}
+.callout-incident .co-tag{color:var(--oxblood); font-weight:600}
+.callout-footguns{background:rgba(168,121,47,.10); border:1px solid rgba(168,121,47,.35); border-left:3px solid var(--ochre)}
+.callout-footguns .co-tag{color:var(--ochre)}
+.md a.trace-chip{display:inline-block; font-family:var(--mono); font-size:12px; padding:2px 9px; margin:1px 0; background:var(--card); border:1px solid var(--hair); border-radius:3px; color:var(--oxblood-br); text-decoration:none}
+.md a.trace-chip:hover{border-color:var(--oxblood); background:var(--paper2)}
 
 .mark-row{display:flex; align-items:center; justify-content:space-between; margin:44px 0 0; padding-top:20px; border-top:1px solid var(--hair)}
 .mark-btn{appearance:none; border:1px solid var(--ink); background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:12px; letter-spacing:0.06em; padding:10px 18px; border-radius:3px; cursor:pointer; display:flex; align-items:center; gap:8px}
@@ -160,6 +196,18 @@ body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body
 .race-dot.slow{animation:raceslow 8s linear infinite; background:var(--muted)}
 .race-lab{font-family:var(--mono); font-size:10.5px; color:var(--muted); display:flex; justify-content:space-between; margin-bottom:3px}
 
+/* primer: read pulses streaming from frozen weights to devices */
+@keyframes p2stream{ 0%{transform:translateX(0); opacity:0} 10%{opacity:1} 85%{opacity:1} 100%{transform:translateX(180px); opacity:0} }
+.p2-byte{animation:p2stream 2.4s linear infinite}
+
+/* primer: attention arcs looking back from the newest token */
+@keyframes arcdraw{ 0%{stroke-dashoffset:300; opacity:0} 12%{opacity:.9} 50%{stroke-dashoffset:0; opacity:.9} 78%{stroke-dashoffset:0; opacity:.9} 100%{stroke-dashoffset:0; opacity:0} }
+.p3-arc{stroke-dasharray:300; stroke-dashoffset:300; animation:arcdraw 4s ease infinite}
+
+/* primer: pulse traveling the supply chain pipeline */
+@keyframes p4travel{ 0%{transform:translateX(0); opacity:0} 6%{opacity:1} 94%{opacity:1} 100%{transform:translateX(540px); opacity:0} }
+.p4-dot{animation:p4travel 4.5s linear infinite}
+
 /* quantize: dots collapsing to ±s */
 @keyframes collapse{ 0%,20%{transform:translateY(0)} 55%,100%{transform:translateY(var(--dy))} }
 .q-dot{animation:collapse 4.5s ease-in-out infinite alternate}
@@ -169,6 +217,9 @@ body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body
   .tok-chip,.pipe-tok{opacity:1}
   .fp-block{opacity:.8}
   .kv-fill{width:88%}
+  .p2-byte{opacity:1}
+  .p3-arc{stroke-dashoffset:0; opacity:.9}
+  .p4-dot{opacity:1}
 }
 
 ::-webkit-scrollbar{width:10px; height:10px}
@@ -221,6 +272,11 @@ body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body
 const ORDER = [
   {key:"README", path:"README.md", num:"—", title:"Overview & Canon", group:"Start Here"},
   {key:"orientation", path:"docs/orientation.md", num:"◦", title:"Orientation: The One Idea", group:"Start Here"},
+  {key:"primer-00", path:"docs/primer/00-using-this-primer.md", num:"P0", title:"Using This Primer", group:"Primer · Optional"},
+  {key:"primer-01", path:"docs/primer/01-why-this-shape.md", num:"P1", title:"Why the Tutorial Is Shaped This Way", group:"Primer · Optional"},
+  {key:"primer-02", path:"docs/primer/02-where-models-come-from.md", num:"P2", title:"Where a Model Comes From", group:"Primer · Optional"},
+  {key:"primer-03", path:"docs/primer/03-anatomy-of-a-transformer.md", num:"P3", title:"The Anatomy of a Transformer", group:"Primer · Optional"},
+  {key:"primer-04", path:"docs/primer/04-from-checkpoint-to-running-model.md", num:"P4", title:"From Checkpoint to Running Model", group:"Primer · Optional"},
   {key:"00-prerequisites", path:"docs/00-prerequisites.md", num:"00", title:"Prerequisites", group:"Setup"},
   {key:"01-tokenizer", path:"docs/01-tokenizer.md", num:"01", title:"The Tokenizer", group:"The Moving Parts"},
   {key:"02-forward-pass", path:"docs/02-forward-pass.md", num:"02", title:"The Forward Pass", group:"The Moving Parts"},
@@ -254,6 +310,62 @@ const FIGURES = {
       <text x="507" y="79" font-size="11" fill="#E9E5DD" text-anchor="middle">GPU</text>
       <text x="507" y="40" font-size="10" fill="#6E685C" text-anchor="middle">COMPUTE</text>
       <g class="pipe-tok"><rect x="556" y="60" width="66" height="30" rx="15" fill="#556A43"/><text x="589" y="79" font-size="11" fill="#EEF0E8" text-anchor="middle">token</text></g>
+    </svg>`
+  },
+  "primer-02": {
+    cap: "Training writes the weights once. Inference reads them on every device, for every token, from then on.",
+    html: `
+    <svg viewBox="0 0 640 160" role="img" aria-label="A closed training loop producing a frozen weights file that streams reads out to laptop, phone, and server forever">
+      <text x="105" y="18" font-size="10" fill="#6E685C" text-anchor="middle">TRAINING — once, months, clusters</text>
+      <circle cx="95" cy="82" r="42" fill="none" stroke="#6E685C" stroke-dasharray="5 5"/>
+      <path d="M95 40 L102 33 M95 40 L102 47" stroke="#6E685C" fill="none"/>
+      <text x="95" y="76" font-size="10" fill="#2A2621" text-anchor="middle">data ×</text>
+      <text x="95" y="94" font-size="10" fill="#2A2621" text-anchor="middle">compute</text>
+      <line x1="140" y1="82" x2="182" y2="82" stroke="#6E685C"/>
+      <path d="M182 82 L175 77 M182 82 L175 87" stroke="#6E685C" fill="none"/>
+      <rect x="188" y="58" width="116" height="48" rx="4" fill="#1A1815"/>
+      <text x="246" y="79" font-size="11" fill="#E9E5DD" text-anchor="middle">WEIGHTS</text>
+      <text x="246" y="95" font-size="9.5" fill="#a89c8a" text-anchor="middle">frozen, read only</text>
+      <text x="475" y="18" font-size="10" fill="#6E685C" text-anchor="middle">INFERENCE — forever, everywhere</text>
+      ${[["laptop",42],["phone",82],["server",122]].map(([d,y],lane)=>`
+        <line x1="310" y1="${y}" x2="520" y2="${y}" stroke="#D8D2C5"/>
+        ${Array.from({length:3},(_,i)=>`<rect class="p2-byte" x="314" y="${y-6}" width="12" height="11" rx="2" fill="#6B2A24" style="animation-delay:${(lane*0.27+i*0.8).toFixed(2)}s"/>`).join("")}
+        <rect x="526" y="${y-13}" width="86" height="26" rx="3" fill="#EFEBE3" stroke="#CBC4B5"/>
+        <text x="569" y="${y+4}" font-size="10.5" fill="#556A43" text-anchor="middle">${d}</text>`).join("")}
+      <text x="415" y="150" font-size="10" fill="#6E685C" text-anchor="middle">every read moves the whole array, on every device, for every token</text>
+    </svg>`
+  },
+  "primer-03": {
+    cap: "Each new token reads every previous token's keys and values. Storing them instead of recomputing them is the KV cache.",
+    html: `
+    <svg viewBox="0 0 640 180" role="img" aria-label="A transformer stack beside a token sequence where the newest token draws arcs back to every previous token">
+      <g font-size="10.5" fill="#E9E5DD" text-anchor="middle">
+        <rect x="30" y="16" width="140" height="22" rx="3" fill="#6E685C"/><text x="100" y="31">embedding</text>
+        ${[0,1,2].map(i=>`<g class="fp-block" style="animation-delay:${0.4+i*0.4}s"><rect x="30" y="${46+i*28}" width="140" height="22" rx="3" fill="#6B2A24"/><text x="100" y="${61+i*28}">attn + MLP</text></g>`).join("")}
+        <text x="188" y="94" font-size="12" fill="#6E685C">× 36</text>
+        <g class="fp-block" style="animation-delay:1.7s"><rect x="30" y="130" width="140" height="22" rx="3" fill="#1A1815"/><text x="100" y="145">LM head</text></g>
+      </g>
+      ${[0,1,2,3,4].map(i=>`
+        <rect x="${260+i*62}" y="118" width="50" height="30" rx="3" fill="#E1DCD0" stroke="#CBC4B5"/>
+        <text x="${285+i*62}" y="137" font-size="10" fill="#6E685C" text-anchor="middle">K,V ${i+1}</text>`).join("")}
+      <rect x="570" y="118" width="50" height="30" rx="3" fill="#6B2A24"/>
+      <text x="595" y="137" font-size="10" fill="#E9E5DD" text-anchor="middle">new</text>
+      ${[0,1,2,3,4].map(i=>`<path class="p3-arc" d="M595 116 Q ${(595+285+i*62)/2} ${28+i*13} ${285+i*62} 116" fill="none" stroke="#A8792F" stroke-width="1.5" style="animation-delay:${(i*0.18).toFixed(2)}s"/>`).join("")}
+      <text x="440" y="168" font-size="10" fill="#6E685C" text-anchor="middle">every step, in every layer, the new token reads all previous K,V</text>
+    </svg>`
+  },
+  "primer-04": {
+    cap: "Five stages sit between a checkpoint and tokens on screen, and each one has a lab that opens it up.",
+    html: `
+    <svg viewBox="0 0 640 130" role="img" aria-label="Supply chain pipeline: checkpoint to format to runtime to kernel to silicon, with a pulse traveling through">
+      <line x1="30" y1="62" x2="610" y2="62" stroke="#CBC4B5"/>
+      ${[["CHECKPOINT","the values","Lab 02 · 08","#6E685C"],["FORMAT","GGUF / MLX","Lab 05","#6B2A24"],["RUNTIME","llama.cpp / MLX","Lab 03 · 04","#A8792F"],["KERNEL","reads the bytes","Lab 06","#8B3A2E"],["SILICON","moves the bytes","Lab 07 · 09","#1A1815"]].map((s,i)=>`
+        <rect x="${20+i*124}" y="40" width="104" height="44" rx="4" fill="${s[3]}"/>
+        <text x="${72+i*124}" y="59" font-size="10.5" fill="#E9E5DD" text-anchor="middle">${s[0]}</text>
+        <text x="${72+i*124}" y="74" font-size="9" fill="#E9E5DD" opacity="0.75" text-anchor="middle">${s[1]}</text>
+        <text x="${72+i*124}" y="102" font-size="9.5" fill="#6E685C" text-anchor="middle">${s[2]}</text>`).join("")}
+      <circle class="p4-dot" cx="30" cy="62" r="5" fill="#A8792F" stroke="#1A1815" stroke-width="1"/>
+      <text x="320" y="124" font-size="10" fill="#6E685C" text-anchor="middle">a new format needs a new kernel on every kind of silicon</text>
     </svg>`
   },
   "01-tokenizer": {
@@ -384,6 +496,57 @@ async function fetchLab(item){
   return md;
 }
 
+/* dogfood worked-example notes: null when absent (written incrementally) */
+async function fetchDogfood(item){
+  const key = 'dogfood:'+item.key;
+  if(key in cache) return cache[key];
+  let md = null;
+  try{
+    const res = await fetch(`dogfood/notes/lab${item.num}.md`);
+    if(res.ok) md = await res.text();
+  }catch(e){ /* not served / not written yet — render nothing */ }
+  cache[key] = md;
+  return md;
+}
+
+function renderDogfood(md){
+  const body = md.replace(/^# .+$/m, '').trim();
+  const splitAt = body.search(/^## /m);
+  const intro = splitAt === -1 ? body : body.slice(0, splitAt);
+  let html = intro.trim() ? marked.parse(intro) : '';
+  if(splitAt !== -1){
+    body.slice(splitAt).split(/^## /m).filter(Boolean).forEach(part=>{
+      const firstNL = part.indexOf('\n');
+      const headingText = (firstNL === -1 ? part : part.slice(0, firstNL)).trim();
+      const rest = firstNL === -1 ? '' : part.slice(firstNL+1);
+      const restHtml = marked.parse(rest);
+      const key = headingText.toLowerCase();
+      if(key === 'where the course was wrong'){
+        html += `<div class="callout callout-incident"><div class="co-tag">Where the course was wrong</div><div class="md-inline">${restHtml}</div></div>`;
+      } else if(key === 'footguns'){
+        html += `<div class="callout callout-footguns"><div class="co-tag">Footguns</div><div class="md-inline">${restHtml}</div></div>`;
+      } else {
+        html += `<h2>${headingText}</h2>${restHtml}`;
+      }
+    });
+  }
+  // trace citations → mono chips, opening the raw .txt in a new tab
+  html = html.replace(/<a href="(?:\.\.\/|(?:\.\/)?dogfood\/)(traces\/[^"]*)"/g,
+    '<a class="trace-chip" href="dogfood/$1" target="_blank" rel="noopener"');
+  // other repo-relative links in notes (../INCIDENTS.md, ../capstone/…, ../bin/…) live under dogfood/
+  html = html.replace(/<a href="\.\.\/([^"]*)"/g,
+    '<a href="dogfood/$1" target="_blank" rel="noopener"');
+  return `
+    <details class="dogfood">
+      <summary class="dogfood-sum">
+        <span class="df-tag">How our AI ran this lab</span>
+        <span class="df-note">worked example · proved by traces</span>
+        <span class="df-chev">&#9656;</span>
+      </summary>
+      <div class="md dogfood-body">${html}</div>
+    </details>`;
+}
+
 function renderNav(){
   const nav = document.getElementById('nav');
   nav.innerHTML = '';
@@ -400,7 +563,7 @@ function renderNav(){
       lastGroup = item.group;
     }
     const el = document.createElement('div');
-    el.className = 'nav-item' + (item.key===current ? ' active':'');
+    el.className = 'nav-item' + (item.key===current ? ' active':'') + (item.num[0]==='P' ? ' optional':'');
     el.setAttribute('role','button');
     el.setAttribute('tabindex','0');
     el.innerHTML = `
@@ -454,6 +617,12 @@ function renderMarkdown(md, itemKey){
       html += `<div class="callout callout-verify"><div class="co-tag">Verify</div><div class="md-inline">${restHtml}</div></div>`;
     } else if(key === 'say it out loud'){
       html += `<div class="callout callout-say"><div class="co-tag">Say it out loud</div><div class="md-inline">${restHtml}</div></div>`;
+    } else if(key === 'the model to load'){
+      html += `<div class="callout callout-model"><div class="co-tag">The model to load</div><div class="md-inline">${restHtml}</div></div>`;
+    } else if(key === 'unload these misconceptions'){
+      html += `<div class="callout callout-unload"><div class="co-tag">Unload these misconceptions</div><div class="md-inline">${restHtml}</div></div>`;
+    } else if(key === 'check the model loaded'){
+      html += `<div class="callout callout-check"><div class="co-tag">Check the model loaded</div><div class="md-inline">${restHtml}</div></div>`;
     } else {
       html += `<h2>${headingText}</h2>${restHtml}`;
     }
@@ -491,6 +660,13 @@ python3 -m http.server 8000
   }
   const {title, html} = renderMarkdown(md, current);
 
+  let dogfoodHtml = '';
+  if(item.num.match(/^\d/)){
+    const dfMd = await fetchDogfood(item);
+    if(item.key !== current) return; // user navigated away mid-fetch
+    if(dfMd) dogfoodHtml = renderDogfood(dfMd);
+  }
+
   const prev = ORDER[idx-1];
   const next = ORDER[idx+1];
   const isDone = done.has(current);
@@ -498,16 +674,17 @@ python3 -m http.server 8000
 
   const crumbHtml = item.key === 'README'
     ? `<div class="crumb">Inference the Hard Way</div>`
-    : `<div class="crumb">Inference the Hard Way <span class="sep">/</span> ${item.group} <span class="sep">/</span> ${item.num.match(/^\d/) ? 'Lab '+item.num : item.title}</div>`;
+    : `<div class="crumb">Inference the Hard Way <span class="sep">/</span> ${item.group} <span class="sep">/</span> ${item.num.match(/^\d/) ? 'Lab '+item.num : item.num[0]==='P' ? 'Primer '+item.num.slice(1).padStart(2,'0') : item.title}</div>`;
 
   content.innerHTML = `
     ${crumbHtml}
     <div class="lab-header">
-      ${item.num.match(/^\d/) ? `<span class="lab-badge">${item.num}</span>` : ''}
+      ${item.num.match(/^\d/) ? `<span class="lab-badge">${item.num}</span>` : item.num[0]==='P' ? `<span class="lab-badge primer">${item.num}</span>` : ''}
       <div class="md" style="flex:1"><h1>${title}</h1></div>
     </div>
     ${fig ? `<div class="fig">${fig.html}<div class="fig-cap">${fig.cap}</div></div>` : ''}
     <div class="md">${html}</div>
+    ${dogfoodHtml}
     ${item.key !== 'README' ? `
     <div class="mark-row">
       <div class="nav-btns">

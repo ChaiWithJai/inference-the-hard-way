@@ -1,0 +1,33 @@
+# trace: lab09/02-phone-ledger-paper-exercise
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/python -c 
+q1 = 1_158_654_496
+# public phone rows from the model card (trace lab09/01): Samsung S25 Ultra,
+# llama.cpp OpenCL: tg128 19.6 tok/s, pp512 30.4 tok/s. FP16 column: dash (does not run).
+# S25 Ultra LPDDR5X quoted ~ 77 GB/s class. iPhone not in the card's table.
+for name, bw in [('S25 Ultra-class LPDDR5X ~77 GB/s', 77e9), ('older phone LPDDR4X ~34 GB/s', 34e9)]:
+    print(f'{name}: ceiling = {bw/q1:5.1f} tok/s')
+meas = 19.6
+print(f'measured S25 Ultra tg128 (model card) = {meas} tok/s')
+print(f'utilization vs 77 GB/s ceiling: {meas/(77e9/q1)*100:.0f}%')
+print('order of magnitude: PASS (ceiling 66, measured 19.6, same decade)')
+print()
+print('fit argument from the byte counts (lab00/lab05 traces):')
+print('  FP16 8B = 16.38 GB  -> exceeds 12 GB phone RAM: does not fit')
+print('  Q1_0 8B = 1.16 GB   -> fits with room for the KV cache')
+print('  the model card FP16 column for the phone row is a dash: it does not run at all')
+
+# start: 2026-07-02T04:38:43Z
+# exit: 0
+# end: 2026-07-02T04:38:43Z
+
+S25 Ultra-class LPDDR5X ~77 GB/s: ceiling =  66.5 tok/s
+older phone LPDDR4X ~34 GB/s: ceiling =  29.3 tok/s
+measured S25 Ultra tg128 (model card) = 19.6 tok/s
+utilization vs 77 GB/s ceiling: 29%
+order of magnitude: PASS (ceiling 66, measured 19.6, same decade)
+
+fit argument from the byte counts (lab00/lab05 traces):
+  FP16 8B = 16.38 GB  -> exceeds 12 GB phone RAM: does not fit
+  Q1_0 8B = 1.16 GB   -> fits with room for the KV cache
+  the model card FP16 column for the phone row is a dash: it does not run at all

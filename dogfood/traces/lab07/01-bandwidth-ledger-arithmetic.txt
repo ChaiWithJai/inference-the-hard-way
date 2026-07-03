@@ -1,0 +1,35 @@
+# trace: lab07/01-bandwidth-ledger-arithmetic
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/python -c 
+bw = 273e9                      # M4 Pro spec, lab00
+fp16 = 16.38e9                  # FP16 8B bytes
+q1  = 1_158_654_496             # Bonsai-8B-Q1_0.gguf on disk (lab05)
+q4  = 5_027_783_488             # Qwen3-8B-Q4_K_M.gguf on disk (lab00)
+print('decode ceilings (bandwidth / bytes per token):')
+print(f'  FP16 16.38 GB : {bw/fp16:6.1f} tok/s')
+print(f'  Q4   5.03 GB  : {bw/q4:6.1f} tok/s')
+print(f'  Q1_0 1.16 GB  : {bw/q1:6.1f} tok/s')
+print()
+print('measured (llama-bench, lab04):')
+tg_q1 = 93.02
+print(f'  Q1_0 tg128 measured {tg_q1} tok/s -> utilization {tg_q1/(bw/q1)*100:.0f}%')
+print('  Q4 baseline: pending trace lab04 bench-qwen3-8b-q4-baseline')
+print()
+print('byte-ratio prediction Q4->Q1: {:.2f}x'.format(q4/q1))
+print('byte-ratio prediction FP16->Q1: {:.1f}x'.format(fp16/q1))
+
+# start: 2026-07-02T04:35:37Z
+# exit: 0
+# end: 2026-07-02T04:35:38Z
+
+decode ceilings (bandwidth / bytes per token):
+  FP16 16.38 GB :   16.7 tok/s
+  Q4   5.03 GB  :   54.3 tok/s
+  Q1_0 1.16 GB  :  235.6 tok/s
+
+measured (llama-bench, lab04):
+  Q1_0 tg128 measured 93.02 tok/s -> utilization 39%
+  Q4 baseline: pending trace lab04 bench-qwen3-8b-q4-baseline
+
+byte-ratio prediction Q4->Q1: 4.34x
+byte-ratio prediction FP16->Q1: 14.1x

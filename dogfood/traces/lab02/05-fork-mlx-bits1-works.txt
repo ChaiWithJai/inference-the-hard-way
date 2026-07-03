@@ -1,0 +1,19 @@
+# trace: lab02/05-fork-mlx-bits1-works
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/python -c 
+import mlx.core as mx
+w = mx.random.normal((128,128))
+q = mx.quantize(w, group_size=128, bits=1)
+print('import mlx.core: OK (fork build, cp313)')
+print('mx.quantize bits=1: OK,', len(q), 'arrays returned')
+print('metal available:', mx.metal.is_available())
+
+# start: 2026-07-02T04:09:55Z
+# exit: 1
+# end: 2026-07-02T04:09:55Z
+
+Traceback (most recent call last):
+  File [35m"<string>"[0m, line [35m3[0m, in [35m<module>[0m
+    w = [1;31mmx.random[0m.normal((128,128))
+        [1;31m^^^^^^^^^[0m
+[1;35mAttributeError[0m: [35mmodule 'mlx.core' has no attribute 'random'[0m

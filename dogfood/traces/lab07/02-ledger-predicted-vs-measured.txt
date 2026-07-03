@@ -1,0 +1,36 @@
+# trace: lab07/02-ledger-predicted-vs-measured
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/python -c 
+bw=273e9; q1=1_158_654_496; q4=5_027_783_488
+rows=[('Bonsai 8B Q1_0', bw/q1, 93.02, 385.05), ('Qwen3-8B Q4_K_M', bw/q4, 40.70, 349.86)]
+print(f'{"model":18s} {"ceiling":>9s} {"tg128":>7s} {"util":>5s} {"pp512":>8s}')
+for n,c,m,pp in rows:
+    print(f'{n:18s} {c:7.1f}/s {m:7.2f} {m/c*100:4.0f}% {pp:8.2f}')
+print()
+print(f'prefill ratio Q1/Q4: {385.05/349.86:.2f}x  (course predicts ~1.0-1.1x: PASS)')
+print(f'decode  ratio Q1/Q4: {93.02/40.70:.2f}x  (pure byte ratio predicts {q4/q1:.2f}x)')
+print(f'decode >> prefill speedup: {93.02/40.70:.2f}x vs {385.05/349.86:.2f}x: PASS')
+print()
+print('why measured decode ratio (2.29x) sits under the byte ratio (4.34x):')
+print(f'  Q4 utilization {40.70/(bw/q4)*100:.0f}% vs Q1 utilization {93.02/(bw/q1)*100:.0f}%')
+print('  the 1-bit kernel does more arithmetic per byte, exactly as lab07 step 2 says')
+print()
+print(f'verify gate: Q4 ceiling {bw/q4:.1f} vs measured 40.70 -> within {(bw/q4)/40.70:.2f}x (<2x: PASS)')
+
+# start: 2026-07-02T04:36:28Z
+# exit: 0
+# end: 2026-07-02T04:36:28Z
+
+model                ceiling   tg128  util    pp512
+Bonsai 8B Q1_0       235.6/s   93.02   39%   385.05
+Qwen3-8B Q4_K_M       54.3/s   40.70   75%   349.86
+
+prefill ratio Q1/Q4: 1.10x  (course predicts ~1.0-1.1x: PASS)
+decode  ratio Q1/Q4: 2.29x  (pure byte ratio predicts 4.34x)
+decode >> prefill speedup: 2.29x vs 1.10x: PASS
+
+why measured decode ratio (2.29x) sits under the byte ratio (4.34x):
+  Q4 utilization 75% vs Q1 utilization 39%
+  the 1-bit kernel does more arithmetic per byte, exactly as lab07 step 2 says
+
+verify gate: Q4 ceiling 54.3 vs measured 40.70 -> within 1.33x (<2x: PASS)

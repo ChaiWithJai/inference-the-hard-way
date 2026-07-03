@@ -1,0 +1,19 @@
+# trace: lab03/01-kv-cache-price-grow-kill
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: /Users/jaybhagat/ithw/venv/bin/python dogfood/bin/lab03_kv.py /Users/jaybhagat/ithw/models/Bonsai-8B-mlx-1bit 100
+# start: 2026-07-02T04:23:30Z
+# exit: 0
+# end: 2026-07-02T04:23:55Z
+
+bytes/token = 2*36*8*128*2 = 147456 (144 KB)
+at 65,536 context: 9.66 GB
+without GQA (32 kv heads): 38.65 GB -> GQA saves 4x
+after prefill: cache[0].offset = 4 K shape: (1, 8, 4, 128)
+step 1: offset=5 K shape=(1, 8, 5, 128)
+step 2: offset=6 K shape=(1, 8, 6, 128)
+step 3: offset=7 K shape=(1, 8, 7, 128)
+step 4: offset=8 K shape=(1, 8, 8, 128)
+step 5: offset=9 K shape=(1, 8, 9, 128)
+cached: 100 tokens in 1.0s = 97.3 tok/s
+cacheless: 100 tokens in 20.2s = 4.9 tok/s
+slowdown: 19.7x

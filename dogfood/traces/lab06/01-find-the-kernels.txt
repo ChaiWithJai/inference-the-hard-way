@@ -1,0 +1,14 @@
+# trace: lab06/01-find-the-kernels
+# cwd: /Users/jaybhagat/ithw/llama.cpp
+# cmd: sh -c git log --oneline --all | head -30; echo; grep -rn "q1_0" ggml/src --include="*.metal" -l; grep -rn "q1_0" ggml/src --include="*.cu" -l
+# start: 2026-07-02T03:57:57Z
+# exit: 0
+# end: 2026-07-02T03:57:57Z
+
+c85e97a cuda: reject Blackwell in the hopper wgmma gate (#47)
+
+ggml/src/ggml-metal/ggml-metal.metal
+ggml/src/ggml-cuda/convert.cu
+ggml/src/ggml-cuda/getrows.cu
+ggml/src/ggml-cuda/mmq-hopper-q1.cu
+ggml/src/ggml-cuda/mmvq.cu

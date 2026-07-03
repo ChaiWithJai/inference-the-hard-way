@@ -1,0 +1,15 @@
+# trace: lab04/01-bench-smoke-1.7b
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c ~/ithw/llama.cpp/build/bin/llama-bench -m ~/ithw/models/Bonsai-1.7B-gguf/*Q1*.gguf -p 128 -n 32 2>&1 | tail -8
+# start: 2026-07-02T04:29:29Z
+# exit: 0
+# end: 2026-07-02T04:29:32Z
+
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 19069.67 MB
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen3 1.7B Q1_0                | 231.13 MiB |     1.72 B | MTL,BLAS   |       8 |           pp128 |      1735.78 ± 19.61 |
+| qwen3 1.7B Q1_0                | 231.13 MiB |     1.72 B | MTL,BLAS   |       8 |            tg32 |        249.58 ± 4.65 |
+
+build: c85e97a (88)

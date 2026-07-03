@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glass-Box Inference — Bonsai 8B</title>
+<style>
+:root{--paper:#E9E5DD;--ink:#1A1815;--ox:#6B2A24;--oxbr:#8B3A2E;--ochre:#A8792F;--olive:#556A43;--hair:#CBC4B5;--muted:#6E685C}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Mono',ui-monospace,monospace;margin:0;padding:28px;font-size:13px}
+h1{font-size:18px;margin:0 0 4px} .sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1100px}
+.card{background:#EFEBE3;border:1px solid var(--hair);border-radius:5px;padding:14px}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.big{font-size:22px;font-weight:600}
+.bar{height:16px;background:#E1DCD0;border:1px solid var(--hair);border-radius:3px;overflow:hidden;margin:6px 0}
+.fill{height:100%;background:linear-gradient(90deg,var(--ox),var(--oxbr));width:0%;transition:width .2s}
+#phase .fill{background:var(--ochre)}
+#stream{grid-column:1/-1;min-height:120px;line-height:1.9}
+#stream .tok{border-bottom:1px solid rgba(107,42,36,.25);cursor:default;position:relative}
+#stream .tok:hover{background:rgba(168,121,47,.18)}
+#stream .tok .alt{display:none;position:absolute;left:0;top:100%;z-index:2;background:var(--ink);color:#E9E5DD;padding:8px 10px;border-radius:4px;white-space:pre;font-size:11px}
+#stream .tok:hover .alt{display:block}
+button{background:var(--ink);color:var(--paper);border:0;border-radius:3px;padding:10px 18px;font-family:inherit;font-size:13px;cursor:pointer;margin-bottom:18px}
+.kv{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+</style>
+</head>
+<body>
+<h1>Glass-box inference — Bonsai 8B (1-bit, MLX fork)</h1>
+<p class="sub">every number below is emitted per token by the running process; nothing is mocked</p>
+<button id="go">Generate</button>
+<div class="grid">
+  <div class="card" id="phase">
+    <div class="tag">1 · Phase — prefill vs decode</div>
+    <div>TTFT (prefill): <span class="big" id="ttft">—</span> s</div>
+    <div>inter-token latency: <span class="big" id="itl">—</span> ms
+      (<span id="tps">—</span> tok/s)</div>
+  </div>
+  <div class="card">
+    <div class="tag">2 · KV cache gauge (144 KB/token)</div>
+    <div class="bar"><div class="fill" id="kvfill"></div></div>
+    <div class="kv"><span id="kvtok">0 tokens cached</span><span id="kvbytes">0 MB</span><span>ceiling 65,536 tok = 9.66 GB</span></div>
+  </div>
+  <div class="card">
+    <div class="tag">3 · Bandwidth ledger (per generated token)</div>
+    <div>weight bytes streamed: <span class="big" id="streamed">0</span> GB</div>
+    <div>GB you did not move vs FP16: <span class="big" style="color:var(--olive)" id="saved">0</span> GB</div>
+  </div>
+  <div class="card">
+    <div class="tag">4 · Live decode</div>
+    <div>tokens: <span class="big" id="count">0</span> / 120</div>
+    <div class="bar"><div class="fill" id="genfill"></div></div>
+  </div>
+  <div class="card" id="stream"><div class="tag">Token stream — hover any token for its top-5 alternatives</div><span id="out"></span></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+$('go').onclick = () => {
+  $('out').innerHTML = '';
+  const es = new EventSource('/generate');
+  let itls = [];
+  es.onmessage = e => {
+    const ev = JSON.parse(e.data);
+    if (ev.type === 'prefill') { $('ttft').textContent = ev.ttft_s; return; }
+    if (ev.type === 'done') { es.close(); return; }
+    itls.push(ev.itl_ms);
+    const avg = itls.slice(-20).reduce((a,b)=>a+b,0)/Math.min(itls.length,20);
+    $('itl').textContent = avg.toFixed(0);
+    $('tps').textContent = (1000/avg).toFixed(1);
+    $('count').textContent = ev.i + 1;
+    $('genfill').style.width = ((ev.i+1)/120*100) + '%';
+    $('kvtok').textContent = ev.cache_offset + ' tokens cached';
+    $('kvbytes').textContent = (ev.cache_bytes/1e6).toFixed(1) + ' MB';
+    $('kvfill').style.width = (ev.cache_offset/65536*100) + '%';
+    $('streamed').textContent = (ev.bytes_streamed/1e9).toFixed(1);
+    $('saved').textContent = (ev.bytes_saved_vs_fp16/1e9).toFixed(0);
+    const span = document.createElement('span');
+    span.className = 'tok';
+    span.textContent = ev.text;
+    const alt = document.createElement('span');
+    alt.className = 'alt';
+    alt.textContent = ev.topk.map(k => `${JSON.stringify(k.t)}  p=${k.p}`).join('\n');
+    span.appendChild(alt);
+    $('out').appendChild(span);
+  };
+};
+</script>
+</body>
+</html>

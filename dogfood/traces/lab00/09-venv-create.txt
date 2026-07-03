@@ -1,0 +1,7 @@
+# trace: lab00/09-venv-create
+# cwd: /Users/jaybhagat/ithw
+# cmd: /opt/homebrew/bin/python3.13 -m venv /Users/jaybhagat/ithw/venv
+# start: 2026-07-02T03:50:19Z
+# exit: 0
+# end: 2026-07-02T03:50:20Z
+

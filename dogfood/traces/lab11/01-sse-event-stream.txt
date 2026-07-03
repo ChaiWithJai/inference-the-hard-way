@@ -1,0 +1,37 @@
+# trace: lab11/01-sse-event-stream
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c curl -sN --max-time 120 http://127.0.0.1:8471/generate | head -30
+# start: 2026-07-02T12:18:26Z
+# exit: 0
+# end: 2026-07-02T12:18:26Z
+
+data: {"type": "prefill", "prompt_tokens": 11, "ttft_s": 0.117, "cache_offset": 11}
+
+data: {"type": "token", "i": 0, "text": " Explain", "topk": [{"t": " Explain", "p": 0.1085}, {"t": " \n\n", "p": 0.0711}, {"t": " What", "p": 0.0529}, {"t": " ", "p": 0.0456}, {"t": " The", "p": 0.0415}], "cache_offset": 11, "cache_bytes": 1622016, "itl_ms": 2.6, "bytes_streamed": 1158654496, "bytes_saved_vs_fp16": 15221345504}
+
+data: {"type": "token", "i": 1, "text": " why", "topk": [{"t": " why", "p": 0.8008}, {"t": " how", "p": 0.0941}, {"t": " the", "p": 0.0378}, {"t": " what", "p": 0.0178}, {"t": " in", "p": 0.0089}], "cache_offset": 12, "cache_bytes": 1769472, "itl_ms": 12.0, "bytes_streamed": 2317308992, "bytes_saved_vs_fp16": 30442691008}
+
+data: {"type": "token", "i": 2, "text": " decode", "topk": [{"t": " decode", "p": 0.5854}, {"t": " decoding", "p": 0.0598}, {"t": " memory", "p": 0.054}, {"t": " the", "p": 0.0508}, {"t": " it", "p": 0.0173}], "cache_offset": 13, "cache_bytes": 1916928, "itl_ms": 11.4, "bytes_streamed": 3475963488, "bytes_saved_vs_fp16": 45664036512}
+
+data: {"type": "token", "i": 3, "text": " speed", "topk": [{"t": " speed", "p": 0.9902}, {"t": " width", "p": 0.0012}, {"t": " speeds", "p": 0.0011}, {"t": " bandwidth", "p": 0.0005}, {"t": " latency", "p": 0.0005}], "cache_offset": 14, "cache_bytes": 2064384, "itl_ms": 12.3, "bytes_streamed": 4634617984, "bytes_saved_vs_fp16": 60885382016}
+
+data: {"type": "token", "i": 4, "text": " is", "topk": [{"t": " is", "p": 0.9819}, {"t": " can", "p": 0.0066}, {"t": " should", "p": 0.002}, {"t": " may", "p": 0.0009}, {"t": " isn", "p": 0.0007}], "cache_offset": 15, "cache_bytes": 2211840, "itl_ms": 11.8, "bytes_streamed": 5793272480, "bytes_saved_vs_fp16": 76106727520}
+
+data: {"type": "token", "i": 5, "text": " set", "topk": [{"t": " set", "p": 0.9194}, {"t": " not", "p": 0.041}, {"t": " limited", "p": 0.0061}, {"t": " also", "p": 0.0034}, {"t": " important", "p": 0.0031}], "cache_offset": 16, "cache_bytes": 2359296, "itl_ms": 11.5, "bytes_streamed": 6951926976, "bytes_saved_vs_fp16": 91328073024}
+
+data: {"type": "token", "i": 6, "text": " by", "topk": [{"t": " by", "p": 0.999}, {"t": " to", "p": 0.0007}, {"t": " for", "p": 0.0002}, {"t": " as", "p": 0.0001}, {"t": " in", "p": 0.0001}], "cache_offset": 17, "cache_bytes": 2506752, "itl_ms": 10.9, "bytes_streamed": 8110581472, "bytes_saved_vs_fp16": 106549418528}
+
+data: {"type": "token", "i": 7, "text": " memory", "topk": [{"t": " memory", "p": 0.9697}, {"t": " the", "p": 0.0093}, {"t": " data", "p": 0.0024}, {"t": " cache", "p": 0.0022}, {"t": " CPU", "p": 0.0013}], "cache_offset": 18, "cache_bytes": 2654208, "itl_ms": 11.0, "bytes_streamed": 9269235968, "bytes_saved_vs_fp16": 121770764032}
+
+data: {"type": "token", "i": 8, "text": " bandwidth", "topk": [{"t": " bandwidth", "p": 0.999}, {"t": " width", "p": 0.0011}, {"t": " access", "p": 0.0001}, {"t": " latency", "p": 0.0001}, {"t": " throughput", "p": 0.0}], "cache_offset": 19, "cache_bytes": 2801664, "itl_ms": 11.4, "bytes_streamed": 10427890464, "bytes_saved_vs_fp16": 136992109536}
+
+data: {"type": "token", "i": 9, "text": ".", "topk": [{"t": ".", "p": 0.8237}, {"t": ".\n\n", "p": 0.0842}, {"t": ".\n", "p": 0.0479}, {"t": ",", "p": 0.0179}, {"t": " and", "p": 0.004}], "cache_offset": 20, "cache_bytes": 2949120, "itl_ms": 11.8, "bytes_streamed": 11586544960, "bytes_saved_vs_fp16": 152213455040}
+
+data: {"type": "token", "i": 10, "text": " Explain", "topk": [{"t": " Explain", "p": 0.3735}, {"t": " \n\n", "p": 0.0759}, {"t": " ", "p": 0.0547}, {"t": " The", "p": 0.04}, {"t": " (", "p": 0.0382}], "cache_offset": 21, "cache_bytes": 3096576, "itl_ms": 11.3, "bytes_streamed": 12745199456, "bytes_saved_vs_fp16": 167434800544}
+
+data: {"type": "token", "i": 11, "text": " why", "topk": [{"t": " why", "p": 0.978}, {"t": " how", "p": 0.0114}, {"t": " the", "p": 0.0034}, {"t": " what", "p": 0.0012}, {"t": " that", "p": 0.0006}], "cache_offset": 22, "cache_bytes": 3244032, "itl_ms": 11.4, "bytes_streamed": 13903853952, "bytes_saved_vs_fp16": 182656146048}
+
+data: {"type": "token", "i": 12, "text": " decode", "topk": [{"t": " decode", "p": 0.9463}, {"t": " decoding", "p": 0.0149}, {"t": " the", "p": 0.0089}, {"t": " memory", "p": 0.0035}, {"t": " we", "p": 0.0018}], "cache_offset": 23, "cache_bytes": 3391488, "itl_ms": 11.3, "bytes_streamed": 15062508448, "bytes_saved_vs_fp16": 197877491552}
+
+data: {"type": "token", "i": 13, "text": " speed", "topk": [{"t": " speed", "p": 0.999}, {"t": " speeds", "p": 0.0003}, {"t": " size", "p": 0.0002}, {"t": " width", "p": 0.0001}, {"t": " bandwidth", "p": 0.0001}], "cache_offset": 24, "cache_bytes": 3538944, "itl_ms": 11.3, "bytes_streamed": 16221162944, "bytes_saved_vs_fp16": 213098837056}
+

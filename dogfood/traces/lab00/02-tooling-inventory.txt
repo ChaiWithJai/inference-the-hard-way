@@ -1,0 +1,15 @@
+# trace: lab00/02-tooling-inventory
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c python3 --version; cmake --version | head -1; git --version; xcode-select -p; which hf huggingface-cli pip3; python3 -c "import torch; print(\"torch\", torch.__version__)" 2>&1 | tail -1; python3 -c "import transformers; print(\"transformers\", transformers.__version__)" 2>&1 | tail -1; python3 -c "import numpy; print(\"numpy\", numpy.__version__)" 2>&1 | tail -1
+# start: 2026-07-02T03:48:28Z
+# exit: 0
+# end: 2026-07-02T03:48:28Z
+
+Python 3.14.5
+sh: cmake: command not found
+git version 2.50.1 (Apple Git-155)
+/Applications/Xcode.app/Contents/Developer
+/opt/homebrew/bin/pip3
+[1;35mModuleNotFoundError[0m: [35mNo module named 'torch'[0m
+[1;35mModuleNotFoundError[0m: [35mNo module named 'transformers'[0m
+[1;35mModuleNotFoundError[0m: [35mNo module named 'numpy'[0m

@@ -1,0 +1,47 @@
+# trace: lab02/03-build-mlx-fork-from-source
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c export PATH=/opt/homebrew/bin:$PATH; cd ~/ithw/mlx && ~/ithw/venv/bin/pip install . -v 2>&1 | tail -40
+# start: 2026-07-02T03:54:24Z
+# exit: 0
+# end: 2026-07-02T04:01:51Z
+
+  adding 'mlx/share/cmake/MLX/MLXTargets.cmake'
+  adding 'mlx/share/cmake/MLX/extension.cmake'
+  adding 'mlx-0.31.2.dev20260701+88c9c20.dist-info/licenses/LICENSE'
+  adding 'mlx-0.31.2.dev20260701+88c9c20.dist-info/METADATA'
+  adding 'mlx-0.31.2.dev20260701+88c9c20.dist-info/WHEEL'
+  adding 'mlx-0.31.2.dev20260701+88c9c20.dist-info/entry_points.txt'
+  adding 'mlx-0.31.2.dev20260701+88c9c20.dist-info/top_level.txt'
+  adding 'mlx-0.31.2.dev20260701+88c9c20.dist-info/RECORD'
+  removing build/bdist.macosx-15.0-arm64/wheel
+  Building wheel for mlx (pyproject.toml): finished with status 'done'
+  Created wheel for mlx: filename=mlx-0.31.2.dev20260701+88c9c20-cp313-cp313-macosx_26_0_arm64.whl size=57278008 sha256=fb3490f1ea5512580f4b44d90efca19f41f636fa1e4b8d43ab1be20c9923fd66
+  Stored in directory: /private/var/folders/3l/l1k84knj6vjbpqghyty76m5c0000gn/T/pip-ephem-wheel-cache-bn9175sg/wheels/72/ad/a0/dc48ede187ae92b482024102fa86f3e29c03ea9ef8b2e71402
+Successfully built mlx
+Installing collected packages: mlx
+  Attempting uninstall: mlx
+    Found existing installation: mlx 0.31.2
+    Uninstalling mlx-0.31.2:
+      Removing file or directory /Users/jaybhagat/ithw/venv/bin/mlx.distributed_config
+      Removing file or directory /Users/jaybhagat/ithw/venv/bin/mlx.launch
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx-0.31.2.dist-info/
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/__main__.py
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/__pycache__/
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/_distributed_utils/
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/_reprlib_fix.py
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/core.cpython-313-darwin.so
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/core/
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/extension.py
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/nn/
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/optimizers/
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/py.typed
+      Removing file or directory /Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/utils.py
+      Successfully uninstalled mlx-0.31.2
+  changing mode of /Users/jaybhagat/ithw/venv/bin/mlx.distributed_config to 755
+  changing mode of /Users/jaybhagat/ithw/venv/bin/mlx.launch to 755
+[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+mlx-lm 0.31.3 requires mlx>=0.31.2; platform_system == "Darwin", but you have mlx 0.31.2.dev20260701+88c9c20 which is incompatible.[0m[31m
+[0mSuccessfully installed mlx-0.31.2.dev20260701+88c9c20
+
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m A new release of pip is available: [0m[31;49m25.1.1[0m[39;49m -> [0m[32;49m26.1.2[0m
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m To update, run: [0m[32;49m/Users/jaybhagat/ithw/venv/bin/python3.13 -m pip install --upgrade pip[0m

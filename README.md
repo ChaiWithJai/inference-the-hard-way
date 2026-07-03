@@ -12,6 +12,10 @@ The structure is a deliberate homage to [kubernetes-the-hard-way](https://github
 
 Read [docs/orientation.md](docs/orientation.md) once before Lab 00. It gives you the single sentence the whole tutorial hangs off of — *every generated token streams the entire weight file through the memory bus* — and the map of how each lab feeds it.
 
+## The Primer (optional)
+
+An optional five-part primer sits between the orientation and Lab 00. The labs ask you to work with an unfamiliar architecture, an unfamiliar file format, and unfamiliar hardware limits while you type commands. The primer covers that background ahead of time: where a model comes from, what a transformer is, the stages between a checkpoint and a running model, and why the tutorial is designed this way. Each primer has no commands and takes five to eight minutes to read. [Primer 00](docs/primer/00-using-this-primer.md) opens with a three-question self-test, and if you pass it you should skip straight to Lab 00.
+
 ## Target Audience
 
 The target audience is an experienced application engineer who ships AI products but has been told, correctly, that their knowledge of the layer below the API is superficial. You know what a model does. This tutorial is about what a model *is* at inference time: which bytes move, where they sit, and why the memory bus, not the ALU, sets the speed limit.
@@ -22,7 +26,7 @@ Every lab runs against a real deployed artifact: the PrismML 1-bit Bonsai family
 
 ## How to use this tutorial
 
-1. Read [docs/orientation.md](docs/orientation.md) once. It gives you the single idea that makes the rest make sense.
+1. Read [docs/orientation.md](docs/orientation.md) once. It gives you the single idea that makes the rest make sense. If the layer below the API is new to you, read the optional [primer](docs/primer/00-using-this-primer.md) next.
 2. Do the assigned reading *before* each lab, not after. The lab is where the reading becomes yours.
 3. Work through the labs in order, from 00 to 12. Run the commands as you read them and keep every measurement in one `measurements.md` file — it becomes the spine of the capstone.
 4. Do not skip a lab's two gates. **Verify** is a command whose output proves the lab worked. **Say it out loud** is one paragraph you can speak without notes — because the job this tutorial prepares you for is standing between a skeptical ML researcher and a non-technical executive, and holding both conversations.
@@ -65,6 +69,11 @@ You also need comfort with a terminal, basic Python, and about a weekend of focu
 ## Labs
 
 * [Orientation — The One Idea](docs/orientation.md)
+* [Primer 00 — Using This Primer](docs/primer/00-using-this-primer.md) *(optional)*
+* [Primer 01 — Why the Tutorial Is Shaped This Way](docs/primer/01-why-this-shape.md) *(optional)*
+* [Primer 02 — Where a Model Comes From](docs/primer/02-where-models-come-from.md) *(optional)*
+* [Primer 03 — The Anatomy of a Transformer](docs/primer/03-anatomy-of-a-transformer.md) *(optional)*
+* [Primer 04 — From Checkpoint to Running Model](docs/primer/04-from-checkpoint-to-running-model.md) *(optional)*
 * [Lab 00 — Prerequisites](docs/00-prerequisites.md)
 * [Lab 01 — The Tokenizer](docs/01-tokenizer.md)
 * [Lab 02 — The Forward Pass](docs/02-forward-pass.md)

@@ -1,0 +1,22 @@
+# trace: lab00/03-python-and-brew-options
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c which brew; ls /opt/homebrew/bin/python3* 2>/dev/null; ls /Library/Frameworks/Python.framework/Versions 2>/dev/null; brew list --formula 2>/dev/null | grep -E "^(cmake|python)" 
+# start: 2026-07-02T03:48:44Z
+# exit: 0
+# end: 2026-07-02T03:48:44Z
+
+/opt/homebrew/bin/brew
+/opt/homebrew/bin/python3
+/opt/homebrew/bin/python3-config
+/opt/homebrew/bin/python3.11
+/opt/homebrew/bin/python3.11-config
+/opt/homebrew/bin/python3.13
+/opt/homebrew/bin/python3.13-config
+/opt/homebrew/bin/python3.14
+/opt/homebrew/bin/python3.14-config
+3.11
+3.13
+Current
+python@3.11
+python@3.13
+python@3.14

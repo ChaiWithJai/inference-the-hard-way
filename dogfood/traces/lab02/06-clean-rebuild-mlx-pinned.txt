@@ -1,0 +1,28 @@
+# trace: lab02/06-clean-rebuild-mlx-pinned
+# cwd: /Users/jaybhagat/projects/inference-the-hard-way
+# cmd: sh -c 
+set -e
+V=$HOME/ithw/venv
+$V/bin/pip uninstall -y mlx mlx-metal 2>&1 | tail -1
+rm -rf $HOME/ithw/venv/lib/python3.13/site-packages/mlx $HOME/ithw/venv/lib/python3.13/site-packages/mlx-0.31.2* 
+rm -rf $HOME/ithw/mlx/build
+$V/bin/pip install -q cmake nanobind setuptools wheel 2>&1 | tail -1
+cd $HOME/ithw/mlx
+export PATH="$V/bin:/usr/bin:/bin"
+export CMAKE_ARGS="-DPython_EXECUTABLE=$V/bin/python"
+$V/bin/python -m pip install . --no-build-isolation 2>&1 | tail -4
+ls $V/lib/python3.13/site-packages/mlx/*.so
+$V/bin/python -c "import mlx.core as mx; w=mx.random.normal((128,128)); q=mx.quantize(w, group_size=128, bits=1); print(\"bits=1 OK,\", len(q), \"arrays; metal:\", mx.metal.is_available())"
+
+# start: 2026-07-02T04:10:56Z
+# exit: 0
+# end: 2026-07-02T04:14:17Z
+
+  Successfully uninstalled mlx-metal-0.31.2
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m To update, run: [0m[32;49m/Users/jaybhagat/ithw/venv/bin/python3.13 -m pip install --upgrade pip[0m
+[0mSuccessfully installed mlx-0.31.2.dev20260702+88c9c20
+
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m A new release of pip is available: [0m[31;49m25.1.1[0m[39;49m -> [0m[32;49m26.1.2[0m
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m To update, run: [0m[32;49mpip install --upgrade pip[0m
+/Users/jaybhagat/ithw/venv/lib/python3.13/site-packages/mlx/core.cpython-313-darwin.so
+bits=1 OK, 3 arrays; metal: True
