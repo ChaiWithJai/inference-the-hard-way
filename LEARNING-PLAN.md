@@ -10,7 +10,7 @@ This plan is written for an application engineer. That means someone who ships A
 
 ## The verdict, stated plainly
 
-The founder's words: "I think you are really good at the app level, and you understand the ecosystem, taking things apart, how to talk to people. You're definitely NOT very well versed in the more lower-level stuff: how the model works, how the infrastructure works, the algorithms." The founder also said the gap is shallow, not a total absence of knowledge: "My guess is that your knowledge is to some extent superficial, so you need to go and deepen some of those areas."
+The founder said that the plan's author was good at the app level, understood the ecosystem, and knew how to take things apart and talk to people, but was not well versed in the lower-level stuff, meaning how the model works, how the infrastructure works, and the algorithms. The founder also said the gap is shallow, not a total absence of knowledge, and guessed that the author's knowledge was superficial in places and needed deepening in those areas.
 
 This plan treats that verdict as the starting point. The app and ecosystem layer needs no remediation. The model, infrastructure, and algorithm layer needs a week of deliberate study, and this file is that week.
 
@@ -18,7 +18,7 @@ This plan treats that verdict as the starting point. The app and ecosystem layer
 
 Before the schedule, three corrections from that conversation, so this plan does not carry forward a wrong model of what the founder's lab does:
 
-- The lab does not optimize training. The founder's words: "we don't optimize training. We just optimize inference. We can make a model which is already trained much more efficient, without retraining it from scratch." The lab's focus is inference, plus fine-tuning or distilling an already trained model to make it efficient.
+- The lab does not optimize training. The founder said that the lab does not optimize training and instead optimizes inference only, making an already trained model much more efficient without retraining it from scratch. The lab's focus is inference, plus fine-tuning or distilling an already trained model to make it efficient.
 - Edge devices are where the lab started, not what the technology is limited to. The founder said edge was chosen because it is cheaper to run and easier to show latency and power gains on a small model, and that the underlying method applies to any model, including a large model like GPT-5.
 - The lab is exploring a platform where a customer brings their own model and their own data, and the lab's technology makes that model small and efficient without the lab seeing the customer's data. The customers the founder named are application engineers embedding AI into products, e.g. the many teams at a company like Uber building AI features, not only the lab itself.
 
@@ -44,10 +44,10 @@ Each day names the objective it serves, using the labels from the objective hier
 
 ### Day 3: The KV cache, the center of this week, and prefill versus decode
 
-- Objectives served: C1, C3. This is the topic the founder singled out by name. The founder's words: "So you understand what is, for example, the KV cache, why is it important. That's something actually extremely important for us, one of the things we care about." Treat this lab as the center of the week, not one topic among many.
+- Objectives served: C1, C3. This is the topic the founder singled out by name. The founder said that understanding the KV cache and why it matters is extremely important to the lab, one of the things the lab cares about most. Treat this lab as the center of the week, not one topic among many.
 - Reading and lab: [Lab 03, The KV Cache](docs/03-kv-cache.md). Price the cache by hand and watch it grow token by token, as the lab asks.
 - Then [Lab 04, Prefill versus Decode](docs/04-prefill-vs-decode.md), which shows why the two phases of inference obey different physics.
-- Self-assessment gate: record your own cache size calculation at 65,536 tokens of context. On this machine, that number came out to 9.66 GB. The course text states a smaller figure for this same calculation, so if your own arithmetic gives a different number than the course text, trust your own arithmetic and record it, with the course text's number noted as a known discrepancy. Also record your measured decode speedup for the 1-bit model over your baseline. On this machine, that measured speedup was 2.29 times the baseline's decode speed. The course text also cites a vendor figure of 5 to 8 times, taken from the whitepaper's own comparison against an FP16 baseline. Label that 5 to 8 times figure as the vendor's FP16 comparison whenever you cite it, since your own measured baseline may not be FP16, e.g. this machine's baseline was 4-bit because the FP16 model did not fit in memory.
+- Self-assessment gate: record your own cache size calculation at 65,536 tokens of context. On this machine, that number came out to 9.66 GB. The course text states a smaller figure for this same calculation, so if your own arithmetic gives a different number than the course text, trust your own arithmetic and record it, with the course text's number noted as a known discrepancy. Also record your measured decode speedup for the 1-bit model over your baseline. On this machine, that measured speedup was 2.29 times the baseline's decode speed. The course text also cites a vendor figure of 5 to 8 times, taken from the whitepaper's own comparison against an FP16 baseline. Label that 5 to 8 times figure as the vendor's FP16 comparison whenever you cite it, since your own measured baseline may not be FP16, e.g. this machine's baseline was 4-bit because the FP16 model did not fit in memory. Also complete the two-audience test from "The two-audience test" below: explain the KV cache once for the skeptical machine learning researcher and once for the hospital chief technology officer, and record both explanations in `SELF-ASSESSMENT.md`.
 
 ### Day 4: Weights on disk and the kernel
 
@@ -61,12 +61,12 @@ Each day names the objective it serves, using the labels from the objective hier
 - Reading and labs: [Lab 07, The Bandwidth Ledger](docs/07-bandwidth-ledger.md), then [Lab 08, Quantize a Layer Yourself](docs/08-quantize-a-layer.md).
 - Self-assessment gate: record whether your predicted decode speed, from dividing memory bandwidth by model bytes, landed within two times your measured decode speed. Record your own quantization error numbers from Lab 08 and one sentence on what a real quantization method must add beyond the naive approach you just tried.
 
-### Day 6: Cross-device, the smoke test, and the two off-course units
+### Day 6: Cross-device, the smoke test, and the four off-course units
 
-- Objectives served: C2, C4, plus the two gap units below.
+- Objectives served: C2, C4, plus the four gap units below.
 - Reading and labs: [Lab 09, Cross-Device](docs/09-cross-device.md), then [Lab 10, Smoke Test](docs/10-smoke-test.md), which asks you to reproduce every reproducible claim in the whitepaper and defend it out loud.
-- Then do the two off-course units below, each inside its own time box. See "Off-course units" for the full content of each.
-- Self-assessment gate: record whether your Lab 10 table is complete with every claim tied to your own measurement, and answer the self-check question at the end of each off-course unit.
+- Then do the four off-course units below, each inside its own time box. See "Off-course units" for the full content of each.
+- Self-assessment gate: record whether your Lab 10 table is complete with every claim tied to your own measurement, and answer the self-check question at the end of each of the four off-course units, recording each answer in its matching entry in `SELF-ASSESSMENT.md`. Also complete the two-audience test: explain fit versus speed on a phone once for the skeptical machine learning researcher and once for the hospital chief technology officer.
 
 ### Day 7: The capstone and teaching it back
 
@@ -111,13 +111,13 @@ Each row below states what the lesson asks you to be able to do, and the specifi
 | Primer 03 | Name the parts a token passes through inside a transformer, and derive why a KV cache has to exist. | Reproduce the 144 kilobyte per token cache size from the model's own configuration numbers, not from memory. |
 | Primer 04 | Sort any inference symptom into one of the five pipeline stages. | Correctly sort the symptom table from the primer, without looking at the answer key first. |
 | Lab 00 | Stand up a machine you have actually measured. | Record three baseline numbers plus your bandwidth spec, with both ledger files created. |
-| Lab 01 | Encode and decode text by hand. | Round trip every test string back to itself exactly. |
+| Lab 01 | Encode and decode text by hand, and predict how a string will fragment before you run it. | Round trip every test string back to itself exactly, and for three strings you choose, guess fragment versus whole before running, getting two of three right. |
 | Lab 02 | Run one forward pass and read its shape. | Locate every value from the lesson's spec table inside your own program's output, and count the attention heads from tensor shapes yourself. |
-| Lab 03 | Price the KV cache and watch it grow. | Your own arithmetic reproduces the cache's bytes per token, and you observe it grow by one position per generated token. |
-| Lab 04 | Measure the two phases of inference. | Your measured numbers show token generation improving far more than prompt processing under 1-bit, matching the shape the lesson predicts. |
+| Lab 03 | Price the memory of any transformer's cache from its config alone, and defend why generation without it is unusable. | Apply your formula to a model you have never run and land within 5 percent of a published figure, and state the cached versus cacheless slowdown you measured yourself. |
+| Lab 04 | Attribute a throughput number to its phase and its bottleneck. | Given any triple of model bytes, bandwidth, and phase, say whether it is compute bound or bandwidth bound, and predict the direction a speedup will move when weights shrink. Your own bench should show decode speedup several times larger than prefill speedup. |
 | Lab 05 | Parse the quantized weight format from raw bytes alone. | Your reconstruction matches the runtime's own values exactly, and your predicted file size matches the actual file size within the format's known container overhead. |
 | Lab 06 | Read an unfamiliar GPU kernel for what it does with memory. | Answer the lesson's five questions, and state where the format gets unpacked and what value never gets fully expanded in memory. |
-| Lab 07 | Do the bandwidth arithmetic yourself. | Your predicted decode speed lands within two times your measured decode speed, and your predicted ratio between the 1-bit model and your baseline matches your measured ratio to a first approximation. |
+| Lab 07 | Turn a spec sheet into a throughput prediction and defend the gap between prediction and measurement. | Your ceiling lands within two times your measured number, and you can name the specific cause of the gap, e.g. utilization, using your own utilization percentages. |
 | Lab 08 | Quantize a layer yourself and see it fail. | Report your own reconstruction error numbers, plus one sentence on what a real quantization method has to add beyond what you just did. |
 | Lab 09 | Re-price the model for a phone. | Compute the phone's ceiling yourself, place the vendor's measured number inside that ceiling, and quote one caveat from the vendor's own footnotes. |
 | Lab 10 | Defend every whitepaper claim in your own words. | Answer all seven questions inside their time limits, each one citing a row from your own `measurements.md`. |
@@ -126,7 +126,7 @@ Each row below states what the lesson asks you to be able to do, and the specifi
 
 ## Off-course units
 
-The founder's syllabus asks for four things that this course does not fully cover. This section names each one, explains why it is on the plan, gives it a time box, and gives you a self-check question. Do these on Day 6, inside the architecture time box the founder set: one to two hours per architecture, total, for the two architecture topics below.
+The founder's syllabus asks for four things that this course does not fully cover. This section names each one, explains why it is on the plan, gives it a time box, and gives you a self-check question. Do these on Day 6. The founder's time box was one to two hours per architecture, and that time box applies directly to the state-space models unit below, since that unit is an architecture. The ternary quantization unit below is a quantization scheme, not an architecture, but it shares the same one to two hour time box on Day 6, so this section calls both of them off-course study topics rather than architecture topics.
 
 ### Ternary quantization
 
@@ -172,13 +172,13 @@ This is a fifth gap named in the founder's syllabus, separate from the four off-
 
 Content to cover in this slot: read one overview of what a feature store is, e.g. a central place that stores and serves the input values, called features, that a machine learning model consumes at both training time and serving time. Read one overview of the caching layers common in a production machine learning system, e.g. caching model predictions, caching feature lookups, and caching intermediate computation. Connect this to infrastructure and caching concepts you already know from prior systems work, since the underlying trade-offs, e.g. staleness versus latency, are the same trade-offs that show up in any caching system, not unique to machine learning.
 
-Time box: 30 to 45 minutes, scheduled on Day 6 alongside the two architecture units.
+Time box: 30 to 45 minutes, scheduled on Day 6 alongside the two off-course study topics above.
 
 Self-check question: can you describe what a feature store does, in one sentence, and name one caching trade-off from your own past infrastructure work that also applies to caching model predictions?
 
 ## The two-audience test
 
-The role this plan prepares for is developer relations at a model lab. The founder framed the test that role has to pass: "How do you find shapes with someone who is a skeptical ML researcher who thinks our one-bit quantization is going to mess up the quality, and at the same time talk to a CTO of a hospital who wants to deploy our model on a device?" Use this as your self-assessment gate on Day 3, Day 6, and Day 7, and record each attempt in `SELF-ASSESSMENT.md`.
+The role this plan prepares for is developer relations at a model lab. The founder framed the test that role has to pass as finding a way to talk with a skeptical machine learning researcher who worries that the lab's one-bit quantization will hurt quality, while also being able to talk with a hospital chief technology officer who wants to deploy the model on a device. Use this as your self-assessment gate on Day 3, Day 6, and Day 7, and record each attempt in `SELF-ASSESSMENT.md`.
 
 For each topic you want to check, e.g. the KV cache, the bandwidth ledger, or the quantization result, write two short explanations from the same set of facts:
 

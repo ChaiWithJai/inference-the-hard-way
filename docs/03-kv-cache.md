@@ -34,7 +34,7 @@ bytes/token = 2 (K and V) × layers × kv_heads × head_dim × bytes_per_element
             = 147,456 bytes ≈ 144 KB per token
 ```
 
-Now compute it at full context: 65,536 tokens × 144 KB ≈ **9.66 GB**. Sit with that: the cache at max context is about 8.3 times larger than Bonsai's entire weight file (1.15 GB).
+Now compute it at full context: 65,536 tokens × 144 KB ≈ **9.66 GB**. Sit with that: the cache at max context is about 8.3 times larger than Bonsai's entire weight file (1.16 GB).
 
 ### 2. Price the road not taken
 

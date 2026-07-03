@@ -54,6 +54,20 @@ Date written: ...
 
 Each entry below has the same shape: a can-do statement drawn from the course's lesson-level objectives, a worked-example delta prompt, an extension rep, a misconception check, a capstone thread line, and a self-rating using the scale above. For Labs 01, 03, 04, and 07, the worked-example delta prompt and the extension rep are prescriptive. They come from the project's own worked run and should be treated as given, not invented by the learner. For the other labs, the templates below carry blanks for you to fill from your own run.
 
+### Orientation and primer
+
+Can-do: state the one sentence the course hangs off of from memory, and hold enough bridge vocabulary from the primer to follow the labs.
+
+Worked-example delta prompt: state the one sentence, that every generated token streams the entire weight file through the memory bus, and say in your own words what each term means for your own machine.
+
+Extension rep: record your primer self-test answers here, question by question, or record your decision to skip the primer and why that decision was right for your own background.
+
+Misconception check: before [ ] / after [ ], "the primer is required reading for everyone." State in one sentence who can skip it and how you decided whether that was you.
+
+Capstone thread line: the one sentence you state here is the same sentence your capstone demo has to make true, live, on your own machine.
+
+Self-rating (1 to 4): ...
+
 ### Lab 00, Prerequisites
 
 Can-do: stand up a machine you have actually measured (rubric _/4). Criterion: record three baseline numbers plus your bandwidth spec, with both ledger files created.
@@ -156,7 +170,7 @@ Self-rating (1 to 4): ...
 
 Can-do: turn a spec sheet into a throughput prediction and defend the gap between prediction and measurement (rubric _/4). Criterion: your ceiling lands within two times your measured number, and you can name the specific cause of the gap, e.g. utilization, using your own utilization percentages.
 
-Worked-example delta prompt: the reference run's own verify gate passed only under a generous reading. Its byte ratio predicted a 4.34 times speedup, and its measured speedup was 2.29 times. Score your own gate with the same honesty rather than rounding the gap away. Naming that gap honestly is the rubric's third point in practice, naming one limit honestly. Also compute your own energy figure using the same formula the reference run used, where its result was 27.8 watts for the 1-bit model against 27.1 watts for FP16 on the same chip, showing that the energy advantage comes from speed, not from a lower power draw.
+Worked-example delta prompt: the reference run's own verify gate passed only under a generous reading. Its byte ratio predicted a 4.34 times speedup, and its measured speedup was 2.29 times. Score your own gate with the same honesty rather than rounding the gap away. Naming that gap honestly is the rubric's third point in practice, naming one limit honestly. Also compute your own energy figure using the same formula the reference run used. Applying that formula to the vendor's public model card, rather than to a direct hardware measurement, gave an implied 27.8 watts for the 1-bit model against an implied 27.1 watts for FP16 on the same chip, showing that the energy advantage comes from speed, not from a lower power draw.
 
 Extension rep: price a machine you do not own, e.g. a friend's laptop or a much faster desktop GPU. Predict the model's decode ceiling on that machine, and state which phase, prefill or decode, would change the most and which would barely change.
 
@@ -236,7 +250,7 @@ Self-rating (1 to 4): ...
 
 ## Off-course entries
 
-These two entries cover the units in `LEARNING-PLAN.md` that no lab in this course teaches. They follow the same shape as the lab entries above, a can-do statement and a self-check question, since there is no lab walkthrough or measured number to attach an extension rep or a worked-example delta to.
+These four entries cover the units in `LEARNING-PLAN.md` that no lab in this course teaches. They follow the same shape as the lab entries above, a can-do statement and a self-check question, since there is no lab walkthrough or measured number to attach an extension rep or a worked-example delta to.
 
 ### Off-course, Ternary Quantization
 
@@ -251,5 +265,21 @@ Self-rating (1 to 4): ...
 Can-do: explain, to someone who already understands the KV cache from Lab 03, why a state-space model's memory cost does not grow with sequence length the way a transformer's KV cache does, and what it gives up to get that property.
 
 Self-check question: can you state, in your own words, what a state-space model keeps instead of a full history of past tokens, and why that choice trades exact recall of earlier tokens for flat memory cost as the sequence grows?
+
+Self-rating (1 to 4): ...
+
+### Off-course, Hardware Classes Beyond Apple Silicon
+
+Can-do: explain, at a conceptual level, how a GPU organizes memory into a hierarchy of caches and how a TPU differs from a GPU in memory layout, the way Lab 06 explained Apple's Metal kernel.
+
+Self-check question: can you say, in plain terms, one way a GPU's cache hierarchy differs from a TPU's, and why getting memory alignment wrong costs you speed on either one?
+
+Self-rating (1 to 4): ...
+
+### Off-course, Feature Stores and Caches in the ML Ecosystem
+
+Can-do: describe what a feature store does and name a caching trade-off from the wider machine learning operations stack that also applies to caching model predictions.
+
+Self-check question: can you describe what a feature store does, in one sentence, and name one caching trade-off from your own past infrastructure work that also applies to caching model predictions?
 
 Self-rating (1 to 4): ...
