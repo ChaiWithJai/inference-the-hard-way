@@ -2,27 +2,27 @@
 
 ## What this file is
 
-This file is a one week learning plan for running this tutorial. It came out of a July 1 meeting between Jai and Reza, a co-founder at PrismML, a company that builds 1-bit and ternary language models for inference. Reza reviewed Jai's knowledge and gave a direct verdict, a syllabus, and a one week time box. This file turns that syllabus into a day by day schedule against the labs in this repository, plus the off-course material the syllabus asks for that no lab in this repository teaches.
+This file is a one week learning plan for running this tutorial. It came out of a calibration conversation with a model-lab founder, meaning a conversation whose purpose was to find out what the plan's author already knows and where the gaps are. The founder's lab builds 1-bit and ternary language models for inference. The founder reviewed the author's knowledge and gave a direct verdict, a syllabus, and a one week time box. This file turns that syllabus into a day by day schedule against the labs in this repository, plus the off-course material the syllabus asks for that no lab in this repository teaches.
 
 This file pairs with [SELF-ASSESSMENT.md](SELF-ASSESSMENT.md). This file is the schedule. The other file is the ledger where you record, day by day, whether you actually met each objective, with evidence.
 
-This plan is calibrated for an application engineer. That means someone who already ships AI products, already knows how to call a model's API, and already knows how to build the app around it. Reza told Jai directly that this layer is fine and needs no work. What Reza said needed work is the layer below the API: how the model works, how the inference infrastructure works, and the algorithms that move bytes from a file on disk to a token on the screen. Reza called this knowledge superficial, not absent, and gave one week to deepen it. If you are reading this to fork it for yourself, you are most likely in the same position: you can build the app, and you now need to understand what is happening underneath it.
+This plan is written for an application engineer. That means someone who ships AI products and already knows how to build the app around a model's API. The founder said directly that this layer is fine and needs no work. What the founder said needed work is the layer below the API: how the model works, how the inference infrastructure works, and the algorithms that move bytes from a file on disk to a token on the screen. The founder called this knowledge superficial, not absent, and gave one week to deepen it. If you are reading this to fork it for yourself, you are most likely in the same position: you can build the app, and you now need to understand what is happening underneath it.
 
 ## The verdict, stated plainly
 
-Reza said this to Jai in the July 1 meeting: "I think you are really good at the app level, and you understand the ecosystem, taking things apart, how to talk to people. You're definitely NOT very well versed in the more lower-level stuff: how the model works, how the infrastructure works, the algorithms." He also said the gap is shallow, not a total absence of knowledge: "My guess is that your knowledge is to some extent superficial, so you need to go and deepen some of those areas."
+The founder's words: "I think you are really good at the app level, and you understand the ecosystem, taking things apart, how to talk to people. You're definitely NOT very well versed in the more lower-level stuff: how the model works, how the infrastructure works, the algorithms." The founder also said the gap is shallow, not a total absence of knowledge: "My guess is that your knowledge is to some extent superficial, so you need to go and deepen some of those areas."
 
 This plan treats that verdict as the starting point. The app and ecosystem layer needs no remediation. The model, infrastructure, and algorithm layer needs a week of deliberate study, and this file is that week.
 
-## What PrismML actually does
+## What the model lab actually does
 
-Before the schedule, three corrections from the July 1 meeting, so this plan does not carry forward a wrong model of the company:
+Before the schedule, three corrections from that conversation, so this plan does not carry forward a wrong model of what the founder's lab does:
 
-- PrismML does not optimize training. Reza said: "we don't optimize training. We just optimize inference. We can make a model which is already trained much more efficient, without retraining it from scratch." The company's focus is inference, plus fine-tuning or distilling an already trained model to make it efficient.
-- Edge devices are where PrismML started, not what the technology is limited to. Reza said edge was chosen because it is cheaper to run and easier to show latency and power gains on a small model, and that the underlying method applies to any model, including a large model like GPT-5.
-- PrismML is exploring a platform where a customer brings their own model and their own data, and PrismML's technology makes that model small and efficient without PrismML seeing the customer's data. The customers Reza named are application engineers embedding AI into products, e.g. the many teams at a company like Uber building AI features, not only PrismML itself.
+- The lab does not optimize training. The founder's words: "we don't optimize training. We just optimize inference. We can make a model which is already trained much more efficient, without retraining it from scratch." The lab's focus is inference, plus fine-tuning or distilling an already trained model to make it efficient.
+- Edge devices are where the lab started, not what the technology is limited to. The founder said edge was chosen because it is cheaper to run and easier to show latency and power gains on a small model, and that the underlying method applies to any model, including a large model like GPT-5.
+- The lab is exploring a platform where a customer brings their own model and their own data, and the lab's technology makes that model small and efficient without the lab seeing the customer's data. The customers the founder named are application engineers embedding AI into products, e.g. the many teams at a company like Uber building AI features, not only the lab itself.
 
-PrismML builds both binary models, where each weight is one of two values, and ternary models, where each weight is one of three values. This course, as built, teaches the binary case only. Day 6 of this plan adds a short unit on the ternary case, since PrismML treats both as core to what it builds.
+The lab builds both binary models, where each weight is one of two values, and ternary models, where each weight is one of three values. This course, as built, teaches the binary case only. Day 6 of this plan adds a short unit on the ternary case, since the lab treats both as core to what it builds.
 
 ## The one week schedule
 
@@ -44,7 +44,7 @@ Each day names the objective it serves, using the labels from the objective hier
 
 ### Day 3: The KV cache, the center of this week, and prefill versus decode
 
-- Objectives served: C1, C3. This is the day Reza singled out by name. He said: "So you understand what is, for example, the KV cache, why is it important. That's something actually extremely important for us, one of the things we care about." Treat this lab as the center of the week, not one topic among many.
+- Objectives served: C1, C3. This is the topic the founder singled out by name. The founder's words: "So you understand what is, for example, the KV cache, why is it important. That's something actually extremely important for us, one of the things we care about." Treat this lab as the center of the week, not one topic among many.
 - Reading and lab: [Lab 03, The KV Cache](docs/03-kv-cache.md). Price the cache by hand and watch it grow token by token, as the lab asks.
 - Then [Lab 04, Prefill versus Decode](docs/04-prefill-vs-decode.md), which shows why the two phases of inference obey different physics.
 - Self-assessment gate: record your own cache size calculation at 65,536 tokens of context. On this machine, that number came out to 9.66 GB. The course text states a smaller figure for this same calculation, so if your own arithmetic gives a different number than the course text, trust your own arithmetic and record it, with the course text's number noted as a known discrepancy. Also record your measured decode speedup for the 1-bit model over your baseline. On this machine, that measured speedup was 2.29 times the baseline's decode speed. The course text also cites a vendor figure of 5 to 8 times, taken from the whitepaper's own comparison against an FP16 baseline. Label that 5 to 8 times figure as the vendor's FP16 comparison whenever you cite it, since your own measured baseline may not be FP16, e.g. this machine's baseline was 4-bit because the FP16 model did not fit in memory.
@@ -126,11 +126,11 @@ Each row below states what the lesson asks you to be able to do, and the specifi
 
 ## Off-course units
 
-The July 1 syllabus asks for four things that this course does not fully cover. This section names each one, explains why it is on the plan, gives it a time box, and gives you a self-check question. Do these on Day 6, inside the architecture time box Reza set: one to two hours per architecture, total, for the two architecture topics below.
+The founder's syllabus asks for four things that this course does not fully cover. This section names each one, explains why it is on the plan, gives it a time box, and gives you a self-check question. Do these on Day 6, inside the architecture time box the founder set: one to two hours per architecture, total, for the two architecture topics below.
 
 ### Ternary quantization
 
-Why this is on the plan: Reza described PrismML's core technology as covering both binary models, where each weight is one of two values, and ternary models, where each weight is one of three values. This course, as built, only teaches the binary case, in Lab 08 and in the weight format labs. A plan meant to prepare you to talk about PrismML's technology cannot skip the ternary case or treat it as a minor footnote.
+Why this is on the plan: the founder described the lab's core technology as covering both binary models, where each weight is one of two values, and ternary models, where each weight is one of three values. This course, as built, only teaches the binary case, in Lab 08 and in the weight format labs. A plan meant to prepare you to talk about that technology cannot skip the ternary case or treat it as a minor footnote.
 
 Content to cover in this slot: a ternary weight takes one of three values, minus one, zero, or plus one. Because there are three possible values instead of two, storing one ternary weight takes a little more than one bit. The usual figure quoted for this scheme is about 1.58 bits per weight, since that is the number of bits needed to distinguish three possible states rather than two. In practice, implementations often pack multiple ternary weights into a small group of bits rather than storing 1.58 bits per weight literally, e.g. packing five ternary weights into one byte. The practical difference from the binary case in this course is that a ternary weight can be exactly zero, which means a ternary model can represent "this connection contributes nothing" directly, while a binary model must always pick a nonzero direction for every weight. This changes both the model's size, since ternary needs somewhat more storage per weight than binary, and its behavior, since it can represent sparsity directly.
 
@@ -140,17 +140,17 @@ Self-check question: can you state, without looking it up, why a ternary weight 
 
 ### State-space models, including Mamba
 
-Why this is on the plan: Reza named state-space models as one of two architectures worth one to two hours each, alongside the transformer architecture this course already teaches in depth through the primer and the labs. This course's primer touches state-space models in one paragraph, which is not enough to meet Reza's time box on its own.
+Why this is on the plan: the founder named state-space models as one of two architectures worth one to two hours each, alongside the transformer architecture this course already teaches in depth through the primer and the labs. This course's primer touches state-space models in one paragraph, which is not enough to meet the founder's time box on its own.
 
 Content to cover in this slot: read the abstract of the Mamba paper (Gu and Dao, "Mamba: Linear-Time Sequence Modeling with Selective State Spaces," 2023), plus one survey or explainer article on state-space models as an alternative to the transformer architecture. The core idea to take away is that a state-space model processes a sequence by keeping a running summary, called the state, that updates as each new token arrives, rather than attending back over every previous token the way a transformer does. This is why a state-space model's memory cost per token can stay flat as the sequence grows, while a transformer's memory cost grows because of the KV cache you priced in Lab 03. The trade-off is that a state-space model discards the exact history of earlier tokens once it folds them into the running state, while a transformer can, in principle, look back at any earlier token exactly.
 
-Time box: one to two hours, matching Reza's stated cap for this architecture.
+Time box: one to two hours, matching the founder's stated cap for this architecture.
 
 Self-check question: can you explain, to someone who understands the KV cache from Lab 03, why a state-space model's memory cost does not grow with sequence length the way a transformer's KV cache does, and what it gives up to get that property?
 
 ### High-level training loop
 
-Why this is on the plan: Reza asked for a high-level understanding of how a model is trained, explicitly saying this does not require linear algebra, calculus, or probability. This is not a new unit. It is already covered by [Primer 02, Where a Model Comes From](docs/primer/02-where-models-come-from.md), whose own scope statement matches Reza's request directly: "A model is a large array of numbers. Training wrote the array once, at a very large cost. Inference reads the array and never changes a value." Read Primer 02 on Day 1 if you have not already.
+Why this is on the plan: the founder asked for a high-level understanding of how a model is trained, explicitly saying this does not require linear algebra, calculus, or probability. This is not a new unit. It is already covered by [Primer 02, Where a Model Comes From](docs/primer/02-where-models-come-from.md), whose own scope statement matches that request directly: "A model is a large array of numbers. Training wrote the array once, at a very large cost. Inference reads the array and never changes a value." Read Primer 02 on Day 1 if you have not already.
 
 Time box: already included in Day 1's primer reading.
 
@@ -158,9 +158,9 @@ Self-check question: can you state, in one sentence, the difference between what
 
 ### Hardware classes beyond Apple silicon
 
-Why this is on the plan: Reza named GPUs and TPUs by name and asked specifically how each handles caching and alignment. This course is built and run on Apple silicon, and its kernel reading lab, Lab 06, and its cross-device lab, Lab 09, both stay inside the Apple hardware family. Neither lab teaches how a general GPU or a TPU handles caching or memory alignment, so this remains a real gap the course does not close on its own.
+Why this is on the plan: the founder named GPUs and TPUs by name and asked specifically how each handles caching and alignment. This course is built and run on Apple silicon, and its kernel reading lab, Lab 06, and its cross-device lab, Lab 09, both stay inside the Apple hardware family. Neither lab teaches how a general GPU or a TPU handles caching or memory alignment, so this remains a real gap the course does not close on its own.
 
-Content to cover in this slot: find one reading or video that explains, at a conceptual level, how a GPU organizes memory into a hierarchy of caches, e.g. registers, shared memory, and global memory, and why aligning memory accesses to that hierarchy affects speed. Then find one reading that explains, at the same conceptual level, how a TPU differs from a GPU, e.g. a TPU's systolic array design and its own memory layout requirements. You do not need to derive any of this mathematically. The goal is the same kind of concept level understanding Lab 06 gave you for Apple's Metal kernel, extended to the other two hardware families by name.
+Content to cover in this slot: find one reading or video that explains, at a conceptual level, how a GPU organizes memory into a hierarchy of caches, e.g. registers, shared memory, and global memory, and why aligning memory accesses to that hierarchy affects speed. Then find one reading that explains, at the same conceptual level, how a TPU differs from a GPU, e.g. a TPU's systolic array, which is a grid of small compute units that pass data directly to their neighbors in lockstep, and the memory layout requirements that come with it. You do not need to derive any of this mathematically. The goal is the same kind of concept level understanding Lab 06 gave you for Apple's Metal kernel, extended to the other two hardware families by name.
 
 Time box: 45 minutes to one hour.
 
@@ -168,7 +168,7 @@ Self-check question: can you say, in plain terms, one way a GPU's cache hierarch
 
 ## Feature stores and caches in the ML/MLOps ecosystem
 
-This is a fifth gap named in the July 1 syllabus, separate from the four off-course units above because it sits outside inference mechanics entirely. Reza asked for familiarity with feature stores and the different kinds of caches used across the machine learning operations ecosystem, and noted this is territory where Jai's prior work in infrastructure should already help. This course does not cover this territory at all, since it is scoped to on-device inference mechanics, not to the broader machine learning operations stack.
+This is a fifth gap named in the founder's syllabus, separate from the four off-course units above because it sits outside inference mechanics entirely. The founder asked for familiarity with feature stores and the different kinds of caches used across the machine learning operations ecosystem, and noted this is territory where prior infrastructure work should already help. This course does not cover this territory at all, since it is scoped to on-device inference mechanics, not to the broader machine learning operations stack.
 
 Content to cover in this slot: read one overview of what a feature store is, e.g. a central place that stores and serves the input values, called features, that a machine learning model consumes at both training time and serving time. Read one overview of the caching layers common in a production machine learning system, e.g. caching model predictions, caching feature lookups, and caching intermediate computation. Connect this to infrastructure and caching concepts you already know from prior systems work, since the underlying trade-offs, e.g. staleness versus latency, are the same trade-offs that show up in any caching system, not unique to machine learning.
 
@@ -178,11 +178,11 @@ Self-check question: can you describe what a feature store does, in one sentence
 
 ## The two-audience test
 
-Reza framed the actual test he cares about through the role he is hiring for: "How do you find shapes with someone who is a skeptical ML researcher who thinks our one-bit quantization is going to mess up the quality, and at the same time talk to a CTO of a hospital who wants to deploy our model on a device?" Use this as your self-assessment gate on Day 3, Day 6, and Day 7, and record each attempt in `SELF-ASSESSMENT.md`.
+The role this plan prepares for is developer relations at a model lab. The founder framed the test that role has to pass: "How do you find shapes with someone who is a skeptical ML researcher who thinks our one-bit quantization is going to mess up the quality, and at the same time talk to a CTO of a hospital who wants to deploy our model on a device?" Use this as your self-assessment gate on Day 3, Day 6, and Day 7, and record each attempt in `SELF-ASSESSMENT.md`.
 
 For each topic you want to check, e.g. the KV cache, the bandwidth ledger, or the quantization result, write two short explanations from the same set of facts:
 
-- One explanation for a skeptical machine learning researcher who doubts that 1-bit quantization preserves model quality. This explanation can use precise terms, e.g. bits per weight, cosine similarity, or perplexity, since this audience knows them.
+- One explanation for a skeptical machine learning researcher who doubts that 1-bit quantization preserves model quality. This explanation can use precise terms this audience knows, e.g. perplexity, which is a score of how well a model predicts held out text, where lower is better, or cosine similarity, which is a measure of how closely two rows of numbers point in the same direction.
 - One explanation for a non-technical hospital chief technology officer who is deciding whether to deploy this model on a device. This explanation should use plain terms and focus on what the CTO actually needs to decide, e.g. speed, memory footprint, and whether the model's accuracy is good enough for the intended use.
 
 Both explanations must state the same underlying facts. The test is not that the plain explanation hides anything the technical one reveals. The test is that you can move between the two levels of detail without changing what is actually true.
@@ -193,4 +193,4 @@ Using this plan means running it and recording evidence, not just reading it. Ea
 
 Sharing this plan means forking both files. Anyone using this course as a template should copy `LEARNING-PLAN.md` and `SELF-ASSESSMENT.md` into their own fork, adjust the schedule to their own starting point and available time, and keep recording their own numbers and their own self-assessment entries as they go. The two files are the artifact. They are what makes this plan checkable, both by the person running it and by anyone else who wants to see whether the person actually did the work.
 
-As you run the plan, keep using the communication formats that already worked in the July 1 meeting: the whiteboard model of understanding, runnable demos, and the end-user versus inference-ecosystem taxonomy.
+As you run the plan, keep using the communication formats that have already worked: the whiteboard model of understanding, runnable demos, and the end-user versus inference-ecosystem taxonomy.
