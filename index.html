@@ -509,7 +509,7 @@ async function fetchDogfood(item){
   return md;
 }
 
-function renderDogfood(md){
+function renderDogfood(md, labNum){
   const body = md.replace(/^# .+$/m, '').trim();
   const splitAt = body.search(/^## /m);
   const intro = splitAt === -1 ? body : body.slice(0, splitAt);
@@ -530,7 +530,18 @@ function renderDogfood(md){
       }
     });
   }
-  // trace citations → mono chips, opening the raw .txt in a new tab
+  // trace citations → mono chips labeled with the trace file itself, so each
+  // piece of evidence is identifiable without clicking (bare "trace" labels
+  // rendered as a wall of identical chips)
+  html = html.replace(/<a href="(?:\.\.\/|(?:\.\/)?dogfood\/)traces\/([^"]*)">trace<\/a>/g, (m, path)=>{
+    const parts = path.split('/');
+    const file = parts[parts.length-1].replace(/\.(txt|png|md)$/i, '');
+    const dir = parts.length > 1 ? parts[0] : '';
+    const sameLab = labNum != null && dir === 'lab' + labNum;
+    const label = sameLab || !dir ? file : dir + '/' + file;
+    return `<a class="trace-chip" href="dogfood/traces/${path}" title="dogfood/traces/${path}" target="_blank" rel="noopener">${label}</a>`;
+  });
+  // trace links with custom text keep their text but get the chip treatment
   html = html.replace(/<a href="(?:\.\.\/|(?:\.\/)?dogfood\/)(traces\/[^"]*)"/g,
     '<a class="trace-chip" href="dogfood/$1" target="_blank" rel="noopener"');
   // other repo-relative links in notes (../INCIDENTS.md, ../capstone/…, ../bin/…) live under dogfood/
@@ -664,7 +675,7 @@ python3 -m http.server 8000
   if(item.num.match(/^\d/)){
     const dfMd = await fetchDogfood(item);
     if(item.key !== current) return; // user navigated away mid-fetch
-    if(dfMd) dogfoodHtml = renderDogfood(dfMd);
+    if(dfMd) dogfoodHtml = renderDogfood(dfMd, item.num);
   }
 
   const prev = ORDER[idx-1];
