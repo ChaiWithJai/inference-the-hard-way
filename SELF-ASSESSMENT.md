@@ -2,7 +2,7 @@
 
 ## What this file is
 
-This file is the ledger of what you can now do. It pairs with [LEARNING-PLAN.md](LEARNING-PLAN.md), which is the schedule, and with [measurements.md](dogfood/measurements.md), which is the ledger of the numbers you produced. That file records what you measured. This file records what you can now explain, demonstrate, or defend, using those numbers as evidence.
+This file is the ledger of what you can now do. It pairs with [LEARNING-PLAN.md](LEARNING-PLAN.md), which is the schedule, and with [measurements.md](dogfood/measurements.md), which is the ledger of the numbers you produced. That file records what you measured. This file records what you can now do and explain, using those numbers as evidence.
 
 Touch this file at the end of every lab. For each lab, write down whether you met the can-do statement, what evidence you have, e.g. a specific measurement or a specific explanation you can now give, and what you would still need to do to close any remaining gap. Do not wait until the end of the week to fill it in. An entry written the same day the lab happened is worth more than a reconstructed entry written later.
 
@@ -40,7 +40,7 @@ Before you read any lab content, write two five sentence explanations of what yo
 4. ...
 5. ...
 
-**Explanation for a non-technical executive, five sentences, written cold:**
+**Explanation for a non-technical executive, e.g. a hospital chief technology officer deciding whether to deploy this model on a device, five sentences, written cold:**
 
 1. ...
 2. ...
@@ -56,7 +56,7 @@ Each entry below has the same shape: a can-do statement drawn from the course's 
 
 ### Lab 00, Prerequisites
 
-Can-do: stand up a machine you have actually measured. Criterion: record three baseline numbers plus your bandwidth spec, with both ledger files created.
+Can-do: stand up a machine you have actually measured (rubric _/4). Criterion: record three baseline numbers plus your bandwidth spec, with both ledger files created.
 
 Worked-example delta prompt: compare your machine's memory bandwidth spec against the reference run's 273 GB/s figure for an Apple M4 Pro. State in one sentence whether your ceiling number would be higher or lower, and why.
 
@@ -70,7 +70,7 @@ Self-rating (1 to 4): ...
 
 ### Lab 01, The Tokenizer
 
-Can-do: encode and decode text by hand, and predict how a string will fragment before you run it. Criterion: round trip every test string back to itself exactly, and for three strings you choose, guess fragment versus whole before running, getting two of three right.
+Can-do: encode and decode text by hand, and predict how a string will fragment before you run it (rubric _/4). Criterion: round trip every test string back to itself exactly, and for three strings you choose, guess fragment versus whole before running, getting two of three right.
 
 Worked-example delta prompt: the reference run found that the course's own worked tokenization examples were wrong, e.g. one word the course claims fragments into three tokens actually fragments into five. Your own run will very likely disagree with the course text too, in the same direction or a different one. Write one sentence explaining why the lesson still holds even when its own worked example was wrong. The reason is that rare strings fragment more than common ones, regardless of the exact count.
 
@@ -84,11 +84,11 @@ Self-rating (1 to 4): ...
 
 ### Lab 02, The Forward Pass
 
-Can-do: run one forward pass and read its shape. Criterion: locate every value from the lesson's spec table inside your own program's output, and count the attention heads from tensor shapes yourself, rather than reading the count off a chart.
+Can-do: run one forward pass and read its shape (rubric _/4). Criterion: locate every value from the lesson's spec table inside your own program's output, and count the attention heads from tensor shapes yourself, rather than reading the count off a chart.
 
 Worked-example delta prompt: state, in your own program's output, the shape of the logits tensor for a short prompt, and the query and key or value head counts you counted from the projection shapes. Compare against the reference run's shapes and note whether the model you ran uses the same head arrangement.
 
-Extension rep: head count a different open model's config file, one you have not run in this course, e.g. a config file you can find on Hugging Face. State its query heads and key or value heads, and whether it uses grouped query attention.
+Extension rep: head count a different open model's config file, one you have not run in this course, e.g. a config file you can find on Hugging Face. State its query heads and key or value heads, and whether it uses grouped query attention, meaning an arrangement where several query heads share one key or value head to save cache memory.
 
 Misconception check: before [ ] / after [ ], "the head counts are a fixed property of every transformer." State in one sentence why they vary model to model.
 
@@ -98,7 +98,7 @@ Self-rating (1 to 4): ...
 
 ### Lab 03, The KV Cache
 
-Can-do: price the memory of any transformer's cache from its config alone, and defend why generation without it is unusable. Criterion: apply your formula to a model you have never run and land within 5 percent of a published figure, and state the cached versus cacheless slowdown you measured yourself.
+Can-do: price the memory of any transformer's cache from its config alone, and defend why generation without it is unusable (rubric _/4). Criterion: apply your formula to a model you have never run and land within 5 percent of a published figure, and state the cached versus cacheless slowdown you measured yourself.
 
 Worked-example delta prompt: the reference run's own arithmetic gave 9.66 GB for the cache at 65,536 tokens of context, where the course text states a smaller figure. The reference run's own llama.cpp allocation, at 9216 MiB, confirmed the hand calculation, not the course text. Do your own hand calculation for this same context length, on your own model's configuration numbers, and state which number you trust and why. That choice, trusting your own reproducible arithmetic over the printed course text, is what it means to check a vendor's claim against primary evidence rather than accept it.
 
@@ -112,7 +112,7 @@ Self-rating (1 to 4): ...
 
 ### Lab 04, Prefill versus Decode
 
-Can-do: attribute a throughput number to its phase and its bottleneck. Criterion: given any triple of model bytes, bandwidth, and phase, say whether it is compute bound or bandwidth bound, and predict the direction a speedup will move when weights shrink. Your own bench should show decode speedup several times larger than prefill speedup.
+Can-do: attribute a throughput number to its phase and its bottleneck (rubric _/4). Criterion: given any triple of model bytes, bandwidth, and phase, say whether it is compute bound or bandwidth bound, and predict the direction a speedup will move when weights shrink. Your own bench should show decode speedup several times larger than prefill speedup.
 
 Worked-example delta prompt: restate the shape of the course's own bandwidth argument, but in your own numbers. Fill in the form: my decode moved from my baseline number to my 1-bit number because the model's bytes fell by my own measured ratio, and my prefill moved by a much smaller amount because each byte was already shared across many tokens during that phase. If you cannot make this comparison against an FP16 baseline because it did not fit on your machine, use the byte ratio you can compute against whichever baseline you do have, and say so plainly. The reference run's own baseline was a 4-bit model, not FP16, for exactly this reason, and its measured decode speedup was 2.29 times that baseline, not the 5 to 8 times figure the vendor's whitepaper reports against its own FP16 comparison.
 
@@ -126,7 +126,7 @@ Self-rating (1 to 4): ...
 
 ### Lab 05, Weights on Disk
 
-Can-do: parse the quantized weight format from raw bytes alone. Criterion: your reconstruction matches the runtime's own values exactly, and your predicted file size matches the actual file size within the format's known container overhead.
+Can-do: parse the quantized weight format from raw bytes alone (rubric _/4). Criterion: your reconstruction matches the runtime's own values exactly, and your predicted file size matches the actual file size within the format's known container overhead.
 
 Worked-example delta prompt: state your own computed bits per weight for the format you parsed, and compare it against the reference run's 1.125 bits per weight figure. If your format differs, state your own number and where the extra bits go.
 
@@ -140,7 +140,7 @@ Self-rating (1 to 4): ...
 
 ### Lab 06, Reading the Kernel
 
-Can-do: read an unfamiliar GPU kernel for what it does with memory. Criterion: answer the lesson's five questions, and state where the format gets unpacked and what value never gets fully expanded in memory.
+Can-do: read an unfamiliar GPU kernel for what it does with memory (rubric _/4). Criterion: answer the lesson's five questions, and state where the format gets unpacked and what value never gets fully expanded in memory.
 
 Worked-example delta prompt: state, in your own words, the specific line or lines in the kernel where the packed format gets unpacked, and confirm that the kernel never materializes a full precision copy of the weights in memory. Compare this against the reference run's own citation of the exact lines where this happens.
 
@@ -154,7 +154,7 @@ Self-rating (1 to 4): ...
 
 ### Lab 07, The Bandwidth Ledger
 
-Can-do: turn a spec sheet into a throughput prediction and defend the gap between prediction and measurement. Criterion: your ceiling lands within two times your measured number, and you can name the specific cause of the gap, e.g. utilization, using your own utilization percentages.
+Can-do: turn a spec sheet into a throughput prediction and defend the gap between prediction and measurement (rubric _/4). Criterion: your ceiling lands within two times your measured number, and you can name the specific cause of the gap, e.g. utilization, using your own utilization percentages.
 
 Worked-example delta prompt: the reference run's own verify gate passed only under a generous reading. Its byte ratio predicted a 4.34 times speedup, and its measured speedup was 2.29 times. Score your own gate with the same honesty rather than rounding the gap away. Naming that gap honestly is the rubric's third point in practice, naming one limit honestly. Also compute your own energy figure using the same formula the reference run used, where its result was 27.8 watts for the 1-bit model against 27.1 watts for FP16 on the same chip, showing that the energy advantage comes from speed, not from a lower power draw.
 
@@ -168,9 +168,9 @@ Self-rating (1 to 4): ...
 
 ### Lab 08, Quantize a Layer Yourself
 
-Can-do: quantize a layer yourself and see it fail. Criterion: report your own reconstruction error numbers, plus one sentence on what a real quantization method has to add beyond what you just did.
+Can-do: quantize a layer yourself and see it fail (rubric _/4). Criterion: report your own reconstruction error numbers, plus one sentence on what a real quantization method has to add beyond what you just did.
 
-Worked-example delta prompt: state your own mean squared error and cosine similarity numbers for the layer you quantized, and your own perplexity before and after quantization. Compare against the reference run's own numbers, where naive quantization moved perplexity from 4.55 on coherent text to a number in the millions, producing text with no coherence at all.
+Worked-example delta prompt: state your own mean squared error, meaning the average squared gap between the original weights and your reconstructed weights, and your own cosine similarity, meaning a measure of how closely two rows of numbers point in the same direction, for the layer you quantized. Also state your own perplexity, meaning a score of how well the model predicts held out text, where lower is better, before and after quantization. Compare against the reference run's own numbers, where naive quantization moved perplexity from 4.55 on coherent text to a number in the millions, producing text with no coherence at all.
 
 Extension rep: before running it, predict whether a different scale rule, e.g. using the maximum absolute value instead of the mean absolute value, will make the reconstruction error larger or smaller. Then run it and check your prediction.
 
@@ -182,7 +182,7 @@ Self-rating (1 to 4): ...
 
 ### Lab 09, Cross-Device
 
-Can-do: re-price the model for a phone. Criterion: compute the phone's ceiling yourself, place the vendor's measured number inside that ceiling, and quote one caveat from the vendor's own footnotes.
+Can-do: re-price the model for a phone (rubric _/4). Criterion: compute the phone's ceiling yourself, place the vendor's measured number inside that ceiling, and quote one caveat from the vendor's own footnotes.
 
 Worked-example delta prompt: state your own computed ceiling for the device class you priced, and where the vendor's own measured number falls relative to that ceiling. Compare against the reference run's own figures, where a phone-class device at roughly 77 GB/s gave a ceiling of 66.5 tokens per second, and the vendor's own measured number landed at about 29 percent of that ceiling, in the same order of magnitude.
 
@@ -196,7 +196,7 @@ Self-rating (1 to 4): ...
 
 ### Lab 10, Smoke Test
 
-Can-do: defend every whitepaper claim in your own words. Criterion: answer all seven questions inside their time limits, each one citing a row from your own measurements.md.
+Can-do: defend every whitepaper claim in your own words (rubric _/4). Criterion: answer all seven questions inside their time limits, each one citing a row from your own measurements.md.
 
 Worked-example delta prompt: for every claim in the vendor's whitepaper, state whether you reproduced it, reproduced its shape but not its exact number, or could only confirm it on paper without hardware. Cite the specific row in your own measurements file for each one. This lab has no extension rep. It is the audit itself, where every other lab's evidence gets checked against the vendor's claims in one place.
 
@@ -208,7 +208,7 @@ Self-rating (1 to 4): ...
 
 ### Lab 11, Capstone, Glass-Box Inference
 
-Can-do: ship a working glass-box demo. Criterion: a stranger can run your demo with one command, and every number the demo displays traces back to a row in your own ledger.
+Can-do: ship a working glass-box demo (rubric _/4). Criterion: a stranger can run your demo with one command, and every number the demo displays traces back to a row in your own ledger.
 
 Worked-example delta prompt: state which of your own measured numbers, e.g. time to first token, inter-token latency, or cache size, actually appear live in your demo, and confirm each one traces back to a specific row in your own measurements file.
 
@@ -222,9 +222,9 @@ Self-rating (1 to 4): ...
 
 ### Lab 12, Cleanup, Teach It Back
 
-Can-do: teach the material back and measure your own growth. Criterion: when you score your explanations against the rubric, they beat the cold answers you gave in the baseline entry, on all four points of the rubric.
+Can-do: teach the material back and measure your own growth (rubric _/4). Criterion: when you score your explanations against the rubric, they beat the cold answers you gave in the baseline entry, on all four points of the rubric.
 
-Worked-example delta prompt: this is the baseline comparison. Write your final two explanations, one for a skeptical machine learning researcher and one for a non-technical executive, using the same two-audience test described in `LEARNING-PLAN.md`. Then compare each final explanation against your baseline entry above, point by point, on the say it out loud rubric. State, for each of the four rubric points, whether your final explanation now passes it and whether your baseline explanation did.
+Worked-example delta prompt: this is the baseline comparison. Write your final two explanations, one for a skeptical machine learning researcher and one for a non-technical executive, e.g. a hospital chief technology officer deciding whether to deploy this model on a device, using the same two-audience test described in `LEARNING-PLAN.md`. Then compare each final explanation against your baseline entry above, point by point, on the say it out loud rubric. State, for each of the four rubric points, whether your final explanation now passes it and whether your baseline explanation did.
 
 Extension rep: none beyond the comparison itself. The comparison against your own cold baseline is the exercise this lab asks for.
 
