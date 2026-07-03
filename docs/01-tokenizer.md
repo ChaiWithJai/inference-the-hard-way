@@ -47,6 +47,14 @@ Count tokens in a ~500-word prompt. This is the `pp` in `pp512`. Count tokens in
 
 `decode(encode(s)) == s` for your test strings, and you can state the vocab size and what one token costs at generation time (one full pass of the weights — Lab 04 proves it).
 
+## Going further
+
+**Go deeper.** The whitepaper's Table 1 lists a context length of 65,536 tokens. Every benchmark in that paper, and every gigabyte figure in Lab 03, is measured in the unit you just learned to count. Reread [IE] section 2.2, the part on inference mechanics, and find the sentence where a token stops being a piece of text and becomes a cost unit instead. Copy that sentence into your own ledger.
+
+**Extension rep.** Tokenize your own product's real prompt template, or any prompt you already send to a model. Record the token count. After you finish Lab 04, use its numbers to compute what that prompt costs at prefill and what one generated reply costs at decode.
+
+Record the result and your self-rating in [SELF-ASSESSMENT.md](../SELF-ASSESSMENT.md).
+
 ## Say it out loud
 
 "Tokenization is a separate, trained component. The model sees integer IDs, never characters. Every benchmark in the whitepaper — tg128, pp512, 65K context — is counted in these units, so fluency starts with being able to count them."
