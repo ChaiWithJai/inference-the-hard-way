@@ -28,4 +28,3 @@ No performance number belongs here until the matching trace has completed.
 |---|---|---|
 | Basic text generation | Pending | `traces/04-generation-profile.txt` |
 | OpenAI style tool call | Pending | `traces/04-generation-profile.txt` |
-

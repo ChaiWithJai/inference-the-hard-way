@@ -79,4 +79,3 @@ trace supports it.
 * [PrismML demo repository](https://github.com/PrismML-Eng/Bonsai-demo)
 * [Bonsai 27B whitepaper](https://github.com/PrismML-Eng/Bonsai-demo/blob/main/bonsai-27b-whitepaper.pdf)
 * [Qwen3.6-27B base model](https://huggingface.co/Qwen/Qwen3.6-27B)
-

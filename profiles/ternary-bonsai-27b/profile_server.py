@@ -58,9 +58,9 @@ def stream_once(base_url: str, model: str, prompt: str, max_tokens: int) -> dict
     ended = time.perf_counter()
     ttft = first_token_at - started if first_token_at else None
     decode_seconds = ended - first_token_at if first_token_at else None
-    completion_tokens = usage.get("completion_tokens") or token_events
+    completion_tokens = usage.get("completion_tokens")
     decode_rate = None
-    if decode_seconds and completion_tokens > 1:
+    if decode_seconds and completion_tokens and completion_tokens > 1:
         decode_rate = (completion_tokens - 1) / decode_seconds
 
     prompt_rate = None
@@ -157,4 +157,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
