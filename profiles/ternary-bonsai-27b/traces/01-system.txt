@@ -1,0 +1,27 @@
+# command: zsh -c sw_vers; system_profiler SPHardwareDataType | sed -n "1,30p"; sysctl -n hw.memsize
+# start: 2026-07-15T02:16:34Z
+# exit: 0
+# end: 2026-07-15T02:16:34Z
+
+ProductName:		macOS
+ProductVersion:		26.5
+BuildVersion:		25F71
+2026-07-14 22:16:34.519 system_profiler[81213:478936] hw.cpufamily: 0x17d5b93a
+Hardware:
+
+    Hardware Overview:
+
+      Model Name: MacBook Pro
+      Model Identifier: Mac16,8
+      Model Number: MX2E3LL/A
+      Chip: Apple M4 Pro
+      Total Number of Cores: 12 (8 Performance and 4 Efficiency)
+      Memory: 24 GB
+      System Firmware Version: 18000.120.36
+      OS Loader Version: 18000.120.36
+      Serial Number (system): MWJ9WFVX3H
+      Hardware UUID: D4E5E8AE-1BD0-5971-ABC8-07AA6B127E90
+      Provisioning UDID: 00006040-0016503122A0801C
+      Activation Lock Status: Disabled
+
+25769803776

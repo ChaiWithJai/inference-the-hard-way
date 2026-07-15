@@ -88,6 +88,14 @@ You also need comfort with a terminal, basic Python, and about a weekend of focu
 * [Lab 11 — Capstone: Glass-Box Inference](docs/11-capstone-glass-box.md)
 * [Lab 12 — Cleanup: Teach It Back](docs/12-cleanup-teach-back.md)
 
+## Model profiles
+
+The labs teach one inference system in depth. The profiles apply the same
+evidence rules to newer models without rewriting the course around each
+release.
+
+* [Ternary Bonsai 27B on an M4 Pro](profiles/ternary-bonsai-27b/README.md)
+
 ## The Capstone
 
 Lab 11 produces the artifact this whole tutorial exists to create: a demo that exposes the internals of inference as it happens — prefill, decode, KV cache growth, bandwidth consumption — rendered live. The industry hides this surface; this tutorial argues it is the most valuable real estate in an inference product's UI. The capstone plus the Lab 10 write-up is a complete, sendable proof of depth.

@@ -1,0 +1,28 @@
+# command: zsh -c revision=$(cat '/Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/refs/main'); model_file='/Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/snapshots/'$revision'/model.safetensors'; du -sh '/Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit' 2>/dev/null; find '/Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit' -type f -not -path '*/.locks/*' -exec stat -f '%z %N' {} + 2>/dev/null | sort -nr | head -30; echo; stat -f '%z %N' $model_file; shasum -a 256 $model_file; echo; echo $revision
+# start: 2026-07-15T02:16:34Z
+# exit: 0
+# end: 2026-07-15T02:16:53Z
+
+7.9G	/Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit
+8490785104 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/8acd4597893ea7004e2d7336c3cf6e3157b8896592bbcf066db004021e45846b
+19989343 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4
+6722759 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/0aa0ce0658d60ac4a5d609f4eadb0e8e43514176
+3353259 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/a494e019ca1502219fd0128658b979e5f05ae8e8
+185580 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/9703ae160d35603eb73fb46864c305f326be5914
+10174 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/66a27ec5ff940d3a9652d2948746ebac4c9d0188
+7764 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/a8755d827c0a7b614c246c4060dfd58ab352a8ff
+3790 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/f0edd7f6e96ceab5b9640e4c70896a4d0273adb5
+2104 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/trees/bec2f91c06d064684042f9f55b6733ffc77e99e9.json
+2104 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/trees/badd9a64565446a6eb8b76583dfa2a62917d8347.json
+2104 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/trees/70f75f3ad081ab840a42f3304c02c27e7f89bfb7.json
+1098 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/e15d4cc343e26fd4b2fdc18ffecfc256b90a547b
+411 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/09a2d121096b1e3cc108545c79259ffaa3319807
+390 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/2ea84a437d448ff71b08df68fdd949d5cc4ebb64
+385 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe
+44 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/blobs/3278521d24807e2c82cb7bf91b14792f0728762b
+40 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/refs/main
+
+76 /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/snapshots/70f75f3ad081ab840a42f3304c02c27e7f89bfb7/model.safetensors
+8acd4597893ea7004e2d7336c3cf6e3157b8896592bbcf066db004021e45846b  /Users/jaybhagat/.cache/huggingface-local/hub/models--prism-ml--Ternary-Bonsai-27B-mlx-2bit/snapshots/70f75f3ad081ab840a42f3304c02c27e7f89bfb7/model.safetensors
+
+70f75f3ad081ab840a42f3304c02c27e7f89bfb7
