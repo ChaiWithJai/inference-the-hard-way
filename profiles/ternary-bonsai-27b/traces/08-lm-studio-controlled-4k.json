@@ -1,0 +1,120 @@
+{"phase": "warmup"}
+{
+  "warmup": {
+    "time_to_first_token_seconds": 1.6943572089994632,
+    "request_seconds": 1.8365260419996048,
+    "decode_seconds_after_first_token": 0.1421688330001416,
+    "decode_tokens_per_second": 42.20334283811715,
+    "end_to_end_prompt_tokens_per_second": 9.443109112421565,
+    "prompt_rate_note": "Prompt tokens divided by time to first token. This includes request, template, queue, prefill, and first-token overhead, so it is not the runtime's pure prompt-processing benchmark.",
+    "stream_content_events": 7,
+    "usage": {
+      "prompt_tokens": 16,
+      "completion_tokens": 7,
+      "total_tokens": 23,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7
+      }
+    },
+    "reasoning_preview": "Here's a thinking process:\n\n",
+    "content_preview": ""
+  }
+}
+{
+  "generation_run": {
+    "time_to_first_token_seconds": 14.673126333000255,
+    "request_seconds": 20.43475012500039,
+    "decode_seconds_after_first_token": 5.761623792000137,
+    "decode_tokens_per_second": 21.868834993174612,
+    "end_to_end_prompt_tokens_per_second": 99.91054167528884,
+    "prompt_rate_note": "Prompt tokens divided by time to first token. This includes request, template, queue, prefill, and first-token overhead, so it is not the runtime's pure prompt-processing benchmark.",
+    "stream_content_events": 124,
+    "usage": {
+      "prompt_tokens": 1466,
+      "completion_tokens": 127,
+      "total_tokens": 1593,
+      "completion_tokens_details": {
+        "reasoning_tokens": 127
+      }
+    },
+    "reasoning_preview": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user provided a massive repetition of the same sentence: \"Memory bandwidth limits batch one model decoding because each new token reads the weights.\" (repeated ~100 times)\n   ",
+    "content_preview": "",
+    "run": 1
+  }
+}
+{
+  "generation_run": {
+    "time_to_first_token_seconds": 14.234931625000172,
+    "request_seconds": 20.16498141700049,
+    "decode_seconds_after_first_token": 5.930049792000318,
+    "decode_tokens_per_second": 21.24771366506483,
+    "end_to_end_prompt_tokens_per_second": 102.98609354928898,
+    "prompt_rate_note": "Prompt tokens divided by time to first token. This includes request, template, queue, prefill, and first-token overhead, so it is not the runtime's pure prompt-processing benchmark.",
+    "stream_content_events": 124,
+    "usage": {
+      "prompt_tokens": 1466,
+      "completion_tokens": 127,
+      "total_tokens": 1593,
+      "completion_tokens_details": {
+        "reasoning_tokens": 127
+      }
+    },
+    "reasoning_preview": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user provided a massive repetition of the same sentence: \"Memory bandwidth limits batch one model decoding because each new token reads the weights.\" (repeated ~100 times)\n   ",
+    "content_preview": "",
+    "run": 2
+  }
+}
+{
+  "generation_run": {
+    "time_to_first_token_seconds": 14.506069959000342,
+    "request_seconds": 20.353521709000233,
+    "decode_seconds_after_first_token": 5.847451749999891,
+    "decode_tokens_per_second": 21.547847744105344,
+    "end_to_end_prompt_tokens_per_second": 101.06114227654163,
+    "prompt_rate_note": "Prompt tokens divided by time to first token. This includes request, template, queue, prefill, and first-token overhead, so it is not the runtime's pure prompt-processing benchmark.",
+    "stream_content_events": 124,
+    "usage": {
+      "prompt_tokens": 1466,
+      "completion_tokens": 127,
+      "total_tokens": 1593,
+      "completion_tokens_details": {
+        "reasoning_tokens": 127
+      }
+    },
+    "reasoning_preview": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user provided a massive repetition of the same sentence: \"Memory bandwidth limits batch one model decoding because each new token reads the weights.\" (repeated ~100 times)\n   ",
+    "content_preview": "",
+    "run": 3
+  }
+}
+{
+  "generation_summary": {
+    "runs": 3,
+    "median_time_to_first_token_seconds": 14.506069959000342,
+    "median_decode_tokens_per_second": 21.547847744105344,
+    "median_end_to_end_prompt_tokens_per_second": 101.06114227654163
+  }
+}
+{
+  "tool_call_check": {
+    "passed": true,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+      {
+        "type": "function",
+        "id": "511894944",
+        "function": {
+          "name": "get_weather",
+          "arguments": "{\"city\":\"Lisbon\"}"
+        }
+      }
+    ],
+    "content_preview": "\n\n"
+  }
+}
+{
+  "server_memory": {
+    "server_pid": null,
+    "memory_samples": 0,
+    "peak_server_rss_bytes": null
+  }
+}

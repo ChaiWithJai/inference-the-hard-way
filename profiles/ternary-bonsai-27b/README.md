@@ -31,11 +31,23 @@ These are PrismML claims. They are not measurements from this repository.
 | M4 Pro decode rate, GGUF Metal | 18.0 tokens per second | [Bonsai 27B whitepaper](https://github.com/PrismML-Eng/Bonsai-demo/blob/main/bonsai-27b-whitepaper.pdf) |
 | M4 Pro prompt processing, GGUF Metal | 125 tokens per second | [Bonsai 27B whitepaper](https://github.com/PrismML-Eng/Bonsai-demo/blob/main/bonsai-27b-whitepaper.pdf) |
 
-The published M4 Pro throughput uses llama.cpp and Metal. This profile uses the
-MLX OpenAI compatible server, so the results are useful local measurements but
-not a direct reproduction of that table.
+The published M4 Pro throughput uses llama.cpp and Metal. The completed local
+trace uses LM Studio 0.4.19's MLX runtime, so it is useful local evidence but
+not a direct reproduction of that table. See [`RESULTS.md`](RESULTS.md).
 
 ## Run the profile
+
+Install the current MLX LM tool. This is the stock command shown on the model's
+Hugging Face page:
+
+```bash
+uv tool install mlx-lm
+```
+
+The July 14, 2026 profile used stock `mlx-lm` 0.31.3 on an M4 Pro Mac. It
+loaded the model and returned a completion. PrismML's written MLX guide still
+mentions its fork, so record the version if a different install behaves
+differently.
 
 Start the MLX server in one terminal:
 
@@ -49,13 +61,35 @@ mlx_lm.server \
 Then run:
 
 ```bash
-./profiles/ternary-bonsai-27b/run-profile.sh
+BONSAI_PROFILE_PYTHON="$HOME/.local/share/uv/tools/mlx-lm/bin/python" \
+  ./profiles/ternary-bonsai-27b/run-profile.sh
 ```
 
 The runner writes raw traces under
 `profiles/ternary-bonsai-27b/traces/`. The summary belongs in
 [`RESULTS.md`](RESULTS.md). Do not copy a number into the summary unless a
 trace supports it.
+
+### LM Studio path
+
+LM Studio 0.4.19 indexed the same checkpoint from a directory of symlinks to
+the existing Hugging Face cache, so no second 8.49 GB download was needed. It
+identified the checkpoint as Qwen 3.5 architecture, 27B parameters, and 2-bit
+MLX quantization.
+
+With LM Studio's server on port 1234, first read the active model identifier
+from `GET /v1/models`. The July 15 run returned `ternary-bonsai-27b-mlx`.
+Reproduce the recorded runtime profile with:
+
+```bash
+BONSAI_BASE_URL=http://127.0.0.1:1234/v1 \
+BONSAI_MODEL=ternary-bonsai-27b-mlx \
+  ./profiles/ternary-bonsai-27b/run-profile.sh
+```
+
+On a 24 GB Mac, do not keep the stock MLX server and LM Studio's copy loaded at
+the same time. Each runtime needs roughly the model footprint plus context and
+working buffers.
 
 ## What the profile measures
 
@@ -64,9 +98,12 @@ trace supports it.
 * The downloaded artifact size.
 * Time to first token for a short request.
 * Output token rate after the first token.
-* Prompt processing rate for a long prompt when the server reports it.
-* Peak resident memory for the server process.
+* End-to-end prompt throughput for a long prompt, measured through time to first
+  token and labeled separately from a pure runtime prompt-processing benchmark.
+* Peak resident memory sampled from the server process during the full profile.
 * Whether the model returns a valid OpenAI style tool call.
+* Whether 16 and 256 output token limits leave room for a final answer after
+  reasoning tokens.
 
 ## Canonical sources
 

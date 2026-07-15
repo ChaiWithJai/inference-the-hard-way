@@ -1,0 +1,21 @@
+# command: zsh -c curl --fail --silent --show-error 'http://127.0.0.1:1234/v1/models'; echo; 'python3' -c 'import importlib.metadata, mlx_lm, platform; print({"python": platform.python_version(), "mlx": importlib.metadata.version("mlx"), "mlx_lm": importlib.metadata.version("mlx-lm")})' 2>/dev/null || echo 'mlx_lm package versions unavailable in the selected profile Python'
+# start: 2026-07-15T02:16:53Z
+# exit: 0
+# end: 2026-07-15T02:16:53Z
+
+{
+  "data": [
+    {
+      "id": "ternary-bonsai-27b-mlx",
+      "object": "model",
+      "owned_by": "organization_owner"
+    },
+    {
+      "id": "text-embedding-nomic-embed-text-v1.5",
+      "object": "model",
+      "owned_by": "organization_owner"
+    }
+  ],
+  "object": "list"
+}
+mlx_lm package versions unavailable in the selected profile Python

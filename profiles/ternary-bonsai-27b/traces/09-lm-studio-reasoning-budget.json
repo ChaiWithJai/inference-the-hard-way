@@ -1,0 +1,143 @@
+{"phase": "warmup"}
+{
+  "warmup": {
+    "time_to_first_token_seconds": 10.213559167001222,
+    "request_seconds": 10.346898292002152,
+    "decode_seconds_after_first_token": 0.13333912500092993,
+    "decode_tokens_per_second": 44.99804539708923,
+    "end_to_end_prompt_tokens_per_second": 1.5665449955676638,
+    "prompt_rate_note": "Prompt tokens divided by time to first token. This includes request, template, queue, prefill, and first-token overhead, so it is not the runtime's pure prompt-processing benchmark.",
+    "stream_content_events": 7,
+    "usage": {
+      "prompt_tokens": 16,
+      "completion_tokens": 7,
+      "total_tokens": 23,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7
+      }
+    },
+    "reasoning_preview": "Here's a thinking process:\n\n",
+    "content_preview": ""
+  }
+}
+{
+  "generation_run": {
+    "time_to_first_token_seconds": 13.379819209003472,
+    "request_seconds": 18.922418667003512,
+    "decode_seconds_after_first_token": 5.542599458000041,
+    "decode_tokens_per_second": 22.733015610235906,
+    "end_to_end_prompt_tokens_per_second": 109.56799767619488,
+    "prompt_rate_note": "Prompt tokens divided by time to first token. This includes request, template, queue, prefill, and first-token overhead, so it is not the runtime's pure prompt-processing benchmark.",
+    "stream_content_events": 124,
+    "usage": {
+      "prompt_tokens": 1466,
+      "completion_tokens": 127,
+      "total_tokens": 1593,
+      "completion_tokens_details": {
+        "reasoning_tokens": 127
+      }
+    },
+    "reasoning_preview": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user provided a massive repetition of the same sentence: \"Memory bandwidth limits batch one model decoding because each new token reads the weights.\" (repeated ~100 times)\n   ",
+    "content_preview": "",
+    "run": 1
+  }
+}
+{
+  "generation_run": {
+    "time_to_first_token_seconds": 13.390084832994035,
+    "request_seconds": 18.947059250000166,
+    "decode_seconds_after_first_token": 5.556974417006131,
+    "decode_tokens_per_second": 22.67420911897658,
+    "end_to_end_prompt_tokens_per_second": 109.48399642604812,
+    "prompt_rate_note": "Prompt tokens divided by time to first token. This includes request, template, queue, prefill, and first-token overhead, so it is not the runtime's pure prompt-processing benchmark.",
+    "stream_content_events": 124,
+    "usage": {
+      "prompt_tokens": 1466,
+      "completion_tokens": 127,
+      "total_tokens": 1593,
+      "completion_tokens_details": {
+        "reasoning_tokens": 127
+      }
+    },
+    "reasoning_preview": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user provided a massive repetition of the same sentence: \"Memory bandwidth limits batch one model decoding because each new token reads the weights.\" (repeated ~100 times)\n   ",
+    "content_preview": "",
+    "run": 2
+  }
+}
+{
+  "generation_run": {
+    "time_to_first_token_seconds": 13.383452000001853,
+    "request_seconds": 18.970953083000495,
+    "decode_seconds_after_first_token": 5.587501082998642,
+    "decode_tokens_per_second": 22.55033119964598,
+    "end_to_end_prompt_tokens_per_second": 109.53825664707409,
+    "prompt_rate_note": "Prompt tokens divided by time to first token. This includes request, template, queue, prefill, and first-token overhead, so it is not the runtime's pure prompt-processing benchmark.",
+    "stream_content_events": 124,
+    "usage": {
+      "prompt_tokens": 1466,
+      "completion_tokens": 127,
+      "total_tokens": 1593,
+      "completion_tokens_details": {
+        "reasoning_tokens": 127
+      }
+    },
+    "reasoning_preview": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user provided a massive repetition of the same sentence: \"Memory bandwidth limits batch one model decoding because each new token reads the weights.\" (repeated ~100 times)\n   ",
+    "content_preview": "",
+    "run": 3
+  }
+}
+{
+  "generation_summary": {
+    "runs": 3,
+    "median_time_to_first_token_seconds": 13.383452000001853,
+    "median_decode_tokens_per_second": 22.67420911897658,
+    "median_end_to_end_prompt_tokens_per_second": 109.53825664707409
+  }
+}
+{
+  "tool_call_check": {
+    "passed": true,
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+      {
+        "type": "function",
+        "id": "277867258",
+        "function": {
+          "name": "get_weather",
+          "arguments": "{\"city\":\"Lisbon\"}"
+        }
+      }
+    ],
+    "content_preview": "\n\n"
+  }
+}
+{
+  "reasoning_budget_check": {
+    "prompt": "What is 17 plus 25? Give only the number.",
+    "checks": [
+      {
+        "max_tokens": 16,
+        "completion_tokens": 15,
+        "reasoning_tokens": 15,
+        "returned_final_content": false,
+        "reasoning_preview": "Here's a thinking process:\n\n1.  **Analyze User Input",
+        "content_preview": ""
+      },
+      {
+        "max_tokens": 256,
+        "completion_tokens": 196,
+        "reasoning_tokens": 191,
+        "returned_final_content": true,
+        "reasoning_preview": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - Question: \"What is 17 plus 25?\"\n   - Constraint: \"Give only the number.\"\n\n2.  **Perform Calculation:**\n   - 17 + 25 = ?\n   - 10 + 20 = 30\n   - 7 + 5 = 12\n   - 30 + 12 = 42\n\n3.  **",
+        "content_preview": "\n\n42"
+      }
+    ]
+  }
+}
+{
+  "server_memory": {
+    "server_pid": null,
+    "memory_samples": 0,
+    "peak_server_rss_bytes": null
+  }
+}
