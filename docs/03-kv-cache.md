@@ -34,11 +34,11 @@ bytes/token = 2 (K and V) × layers × kv_heads × head_dim × bytes_per_element
             = 147,456 bytes ≈ 144 KB per token
 ```
 
-Now compute it at full context: 65,536 tokens × 144 KB ≈ **9.2 GB**. Sit with that: the cache at max context is eight times larger than Bonsai's entire weight file (1.15 GB).
+Now compute it at full context: 65,536 tokens × 144 KB ≈ **9.66 GB**. Sit with that: the cache at max context is about 8.3 times larger than Bonsai's entire weight file (1.16 GB).
 
 ### 2. Price the road not taken
 
-Recompute the same figure with 32 KV heads instead of 8 (i.e., no GQA): ~36.9 GB. GQA is a 4× cache reduction bought at architecture time. This is why Table 1 lists "32 query / 8 KV heads" — it is a memory decision, not a trivia fact.
+Recompute the same figure with 32 KV heads instead of 8 (i.e., no GQA): ~38.65 GB. GQA is a 4× cache reduction bought at architecture time. This is why Table 1 lists "32 query / 8 KV heads" — it is a memory decision, not a trivia fact.
 
 ### 3. Watch it grow
 
@@ -60,6 +60,14 @@ Generate 200 tokens with the cache, time it. Then force cacheless generation (re
 
 Your measured per-token cache growth matches your hand calculation within rounding, and the cacheless run is dramatically slower with a gap that widens as the sequence grows.
 
+## Going further
+
+**Go deeper.** The whitepaper's Table 1 lists "32 query heads, 8 key and value heads," and this lab's own text calls that pairing a memory decision, not a trivia fact. Read [IE] section 5.3 on prefix caching and reuse of the key and value cache. The gap between a cached run and a cacheless run, 97.3 tokens per second against 4.9 tokens per second in this lab's own measurements, is the reason a serving system exists at all. Write three sentences. State what a prefix cache saves, state who pays for keeping it around, and state why section 5.3 says the place where the cache lives decides the economics.
+
+**Extension rep.** Price the cache for Llama-3-70B, using 80 layers, 8 key and value heads, and a head dimension of 128, at 8,000 tokens of context. Then answer, in one sentence, why a model roughly nine times larger than Bonsai ends up with a cache only about 2.2 times larger per token. The cache size depends on the number of layers times the key and value heads times the head dimension, not on the model's total parameter count.
+
+Record the result and your self-rating in [SELF-ASSESSMENT.md](../SELF-ASSESSMENT.md).
+
 ## Say it out loud
 
-"The KV cache stores each token's keys and values so attention never recomputes the past. It costs about 144 KB per token on this model — at 65K context that is 9 GB, eight times the compressed weights. That is why it is a first-class engineering object: GQA cuts it 4×, and at serving scale, where the cache lives and how it is reused decides your economics. Bonsai compresses the weights 14×, which makes the cache the next wall — and that is the road to their bit-width roadmap."
+"The KV cache stores each token's keys and values so attention never recomputes the past. It costs about 144 KB per token on this model — at 65K context that is 9.66 GB, about 8.3 times the compressed weights. That is why it is a first-class engineering object: GQA cuts it 4×, and at serving scale, where the cache lives and how it is reused decides your economics. Bonsai compresses the weights 14×, which makes the cache the next wall — and that is the road to their bit-width roadmap."

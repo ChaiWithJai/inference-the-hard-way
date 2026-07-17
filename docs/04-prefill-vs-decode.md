@@ -54,6 +54,14 @@ Run `llama-cli` interactively with a long pasted prompt. Notice the pause before
 
 Your decode speedup is several times your prefill speedup. If it is not, check that Metal is actually enabled and the baseline isn't swapping.
 
+## Going further
+
+**Go deeper.** The whitepaper's Appendix A argues that 1-bit models are faster, and its Table 3 shows the shape of that argument. Restate the argument in your own numbers. Say how your decode number moved from your baseline to your 1-bit result, and say that it moved because the model's bytes fell by your own measured ratio. Then say how much your prefill number moved, and say that it moved by much less because each byte was already shared across many tokens during that phase. If you cannot compare against an FP16 baseline because it did not fit on your machine, use the byte ratio you can compute against whatever baseline you do have, and say so plainly. This lab's own baseline was a 4-bit model, not FP16, for that same reason, and the measured decode speedup was 2.29 times that baseline. The vendor's whitepaper reports a figure of 5 to 8 times faster, but that figure compares against the vendor's own FP16 baseline, not a 4-bit one.
+
+**Extension rep.** Before you benchmark a smaller model, predict its decode speed from its file size. Write your predicted number down. Then run the benchmark and compare your prediction against the measured number.
+
+Record the result and your self-rating in [SELF-ASSESSMENT.md](../SELF-ASSESSMENT.md).
+
 ## Say it out loud
 
 "Prefill is compute-bound because prompt tokens batch; decode is bandwidth-bound because every token re-reads all weights. Bonsai cuts bytes-moved about 14×, so on my machine decode sped up X× while prefill moved only Y×. Same model, same math — different bottleneck per phase. Any inference optimization pitch that doesn't say which phase it targets is incomplete."

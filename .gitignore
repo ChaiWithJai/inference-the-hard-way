@@ -1,8 +1,9 @@
 .DS_Store
-measurements.md
+/measurements.md
 *.gguf
 *.safetensors
 __pycache__/
 .venv/
 node_modules/
 plain-writing-skill/
+.superpowers/

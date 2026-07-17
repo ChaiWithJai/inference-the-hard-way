@@ -55,6 +55,16 @@ One page in `measurements.md`: bandwidth, both ceilings, both measured, utilizat
 
 Your predicted FP16 decode ceiling is within ~2× of measured, and the Bonsai:baseline ratio you predicted from pure byte-counting matches your measured speedup to first order.
 
+## Going further
+
+**Go deeper.** The whitepaper's section 2 states its thesis directly, that memory bandwidth is the real bottleneck. Set that claim next to your own utilization numbers, for example a Q4 model at 75 percent of its ceiling and a Q1 model at 39 percent. State whether your data supports the thesis, qualifies it, or does both. The honest answer is both. The ceiling number predicts the right order of magnitude, and the utilization gap shows what a single division cannot explain on its own.
+
+Then recompute the energy cost per token using the formula from [WP] appendix D.3, with your own measured tokens per second. Applying that formula to the vendor's public model card gives an implied 27.8 watts for Bonsai against an implied 27.1 watts for the FP16 model on the same chip, a difference of about 5.2 times in energy per token. These are figures computed from the vendor's published numbers, not watts this lab measured directly. That gap comes from speed, not from a lower power draw, because tokens finish faster than power rises.
+
+**Extension rep.** Price a machine you do not own, for example a laptop at around 68 gigabytes per second of memory bandwidth or a desktop GPU at around 1,008 gigabytes per second. Predict the model's decode ceiling on that machine. State which phase, prefill or decode, would change the most, and which would barely change.
+
+Record the result and your self-rating in [SELF-ASSESSMENT.md](../SELF-ASSESSMENT.md).
+
 ## Say it out loud
 
 "Batch-1 decode is a bandwidth problem: divide memory bandwidth by model bytes and you have a speed-of-light number. On my machine that predicts X tok/s for FP16 and Y for 1-bit, and I measured Z — the model streams the file every token. Prefill shares each byte across 512 tokens, so it is compute-bound and 1-bit barely helps, which both my numbers and Table 10 show. That asymmetry, one division, explains the whole whitepaper."

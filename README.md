@@ -31,6 +31,8 @@ Every lab runs against a real deployed artifact: the PrismML 1-bit Bonsai family
 3. Work through the labs in order, from 00 to 12. Run the commands as you read them and keep every measurement in one `measurements.md` file — it becomes the spine of the capstone.
 4. Do not skip a lab's two gates. **Verify** is a command whose output proves the lab worked. **Say it out loud** is one paragraph you can speak without notes — because the job this tutorial prepares you for is standing between a skeptical ML researcher and a non-technical executive, and holding both conversations.
 
+A worked learning plan and self-assessment ledger are in `LEARNING-PLAN.md` and `SELF-ASSESSMENT.md`.
+
 The labs build on each other. Do them in order the first time.
 
 ## The three parts
